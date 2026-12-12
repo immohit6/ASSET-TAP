@@ -1,0 +1,38 @@
+# Asset Tap website
+
+Static site: 17 pages, no build step, no dependencies.
+
+```
+index.html  product.html  pricing.html  tags.html  solutions.html
+integrations.html  security.html  customers.html  docs.html  download.html
+about.html  careers.html  contact.html  signup.html  dashboard.html
+legal.html  thanks.html  404.html
+assets/  styles.css  app.js (home-page demo)  favicon.svg  og.png
+```
+
+## Preview locally
+
+```bash
+python3 -m http.server 8000
+```
+
+## Deploy
+
+- **Netlify**: drag this folder into app.netlify.com/drop, or connect the repo. `netlify.toml` sets the 404 page and security headers. The contact and sign-up forms work on Netlify with no extra setup (`data-netlify`).
+- **Vercel**: run `npx vercel` in this folder (or import the repo at vercel.com/new). Framework preset: Other. No build command, output directory `.`. `vercel.json` sets clean URLs and security headers. Vercel serves `404.html` automatically. Forms need a form service there (step 6 below).
+- **Cloudflare Pages / GitHub Pages**: publish the folder root. Forms need a form service there too.
+
+## Before you launch
+
+1. Search every file for `[` placeholders, such as `[YOUR PRICE]`, `[CUSTOMER QUOTE]`, `[SALES EMAIL]`, `[ADDRESS]`, `[CONFIRM ...]`, and fill them with real facts.
+2. Replace `YOUR-DOMAIN.com` in every page's `<head>`, `robots.txt` and `sitemap.xml` with your real domain.
+3. Write real privacy and terms text in `legal.html`. Have a lawyer review it.
+4. Point the download buttons in `download.html` and `index.html` at your App Store and Google Play links.
+5. `signup.html` posts to a form and shows `thanks.html`. To use real accounts, change the form `action` to your app's sign-up URL. `dashboard.html` is a static mock, so link "Sign in" to your real web app.
+6. Off Netlify, change both forms' `action` to a form service (Formspree, Basin, your API) and remove `data-netlify`.
+7. Add analytics and a cookie notice if your region requires them.
+8. Replace `assets/og.png` (1200x630) if you want a custom share image.
+
+## Editing
+
+Pages use inline styles for layout, so edit copy directly in each `.html` file. Shared base styles, motion and mobile rules are in `assets/styles.css`. The home page demo data (assets, tabs) is at the top of `assets/app.js`.
