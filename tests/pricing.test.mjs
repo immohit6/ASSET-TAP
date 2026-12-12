@@ -17,3 +17,17 @@ t('money formats as AUD', () => { assert.match(P.money(123456, 'AUD'), /\$1,234\
 t('online purchase needs the catalogue flag and a checkout URL', () => { assert.equal(P.canBuyOnline(cat, { checkoutUrl: 'https://x' }), false); assert.equal(P.canBuyOnline({ purchaseAvailable: true }, { checkoutUrl: 'https://x' }), true); assert.equal(P.canBuyOnline({ purchaseAvailable: true }, {}), false); });
 t('shipped catalogue stays in enquiry mode until populated', () => { assert.equal(P.isPublished(live), false); });
 t('unpublished catalogue with approved plans stays in enquiry mode', () => { assert.equal(P.isPublished({ published: false, plans: cat.plans }), false); assert.equal(P.isPublished(cat), true); });
+
+t('fromRows maps catalogue view rows and never invents plans', () => {
+  const rows = [
+    { plan_key: 'starter', name: 'Essential', equipment_limit: 10, monthly_cents: 990, annual_cents: 9900, setup_fee_cents: 0, tax_treatment: 'exclusive', per_facility: true, features: ['A'] },
+    { plan_key: 'professional', name: 'Standard', equipment_limit: 30, monthly_cents: 1990, annual_cents: 19900, setup_fee_cents: 0, tax_treatment: 'exclusive', per_facility: true, features: [] }
+  ];
+  const cat = P.fromRows(rows);
+  assert.equal(P.isPublished(cat), true);
+  assert.equal(P.recommend(cat, 11).name, 'Standard');
+  assert.equal(P.recommend(cat, 31), null);
+  assert.equal(cat.purchaseAvailable, false);
+  assert.equal(P.fromRows([]), null);
+  assert.equal(P.fromRows(null), null);
+});

@@ -37,7 +37,29 @@
   function isPublished(cat) { return !!(cat && cat.published === true && approvedPlans(cat).length > 0); }
   function canBuyOnline(cat, plan) { return !!(cat && cat.purchaseAvailable === true && plan && plan.checkoutUrl); }
 
-  var api = { money: money, withGst: withGst, approvedPlans: approvedPlans, recommend: recommend, isPublished: isPublished, canBuyOnline: canBuyOnline };
+  // Maps rows from the public_plan_catalogue view (Supabase) into the catalogue shape used above.
+  // Every row in that view is already published and approved, so each becomes status "approved".
+  function fromRows(rows) {
+    if (!Array.isArray(rows) || !rows.length) return null;
+    var plans = rows.map(function (r) {
+      return {
+        key: r.plan_key, name: r.name, status: 'approved',
+        equipmentLimit: r.equipment_limit == null ? null : r.equipment_limit,
+        monthlyCents: r.monthly_cents, annualCents: r.annual_cents, setupFeeCents: r.setup_fee_cents,
+        features: Array.isArray(r.features) ? r.features : []
+      };
+    });
+    var inc = rows[0].tax_treatment === 'inclusive';
+    var perFacility = rows.every(function (r) { return r.per_facility === true; });
+    return {
+      published: true, currency: 'AUD', purchaseAvailable: false,
+      gst: { treatment: inc ? 'inclusive' : 'exclusive', ratePercent: 10 },
+      gstNote: 'Prices are in Australian dollars, ' + (inc ? 'including' : 'excluding') + ' GST' + (perFacility ? ', per facility' : '') + '.',
+      plans: plans
+    };
+  }
+
+  var api = { money: money, withGst: withGst, approvedPlans: approvedPlans, recommend: recommend, isPublished: isPublished, canBuyOnline: canBuyOnline, fromRows: fromRows };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.AssetTapPricing = api;
 
@@ -103,7 +125,23 @@
     }
   }
 
+  function loadLive() {
+    var c = window.ASSETTAP_CONFIG || {};
+    if (!c.catalogueUrl || !c.cataloguePublicKey) return Promise.resolve(null);
+    var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 4000);
+    return fetch(c.catalogueUrl.replace(/\/$/, '') + '/rest/v1/public_plan_catalogue?select=*&order=sort_order', {
+      headers: { apikey: c.cataloguePublicKey, Authorization: 'Bearer ' + c.cataloguePublicKey },
+      signal: ctl ? ctl.signal : undefined
+    }).then(function (r) { return r.ok ? r.json() : null; }).then(fromRows).catch(function () { return null; })
+      .then(function (v) { clearTimeout(timer); return v; });
+  }
+  function loadFile() {
+    return fetch('data/pricing.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  }
+
   if ($('#finder') || $('#plans')) {
-    fetch('data/pricing.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(init);
+    // Live published catalogue first; the local file (enquiry mode by default) is the fallback.
+    loadLive().then(function (live) { return live || loadFile(); }).then(init);
   }
 })(typeof window !== 'undefined' ? window : globalThis);
