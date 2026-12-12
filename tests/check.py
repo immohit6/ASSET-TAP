@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Security and wiring checks for the static site. Exits non-zero on any failure.
-Hard failures: a password field, an inline script or handler, an http:// link, a form that posts outside the site, a loosened content policy,
-a missing rewrite. Placeholders such as [YOUR PRICE] are reported (not yet fatal) so the owner can see what is left."""
+Hard failures: any [PLACEHOLDER] text, a claim of a native app, a password field, an inline script or handler, an http:// link, a form that posts outside the site, a loosened content policy,
+a missing rewrite. """
 import glob, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT)
 errors, notes = [], []
@@ -28,7 +28,9 @@ for f in sorted(glob.glob('*.html')):
     for a in re.findall(r'<form\b[^>]*>', h):
         if re.search(r'action="https?://', a) or 'data-netlify' in a: errors.append(f + ' has a form that posts elsewhere')
     p = len(re.findall(r'\[[A-Z][A-Z ]*[^\]]*\]', h))
-    if p: notes.append('%s: %d placeholder(s) still to fill' % (f, p))
+    if p: errors.append('%s has %d unfilled [PLACEHOLDER] marker(s)' % (f, p))
+    for bad in ('Download for iPhone', 'Download for Android', 'App Store', 'Google Play', 'Instrument'):
+        if bad in h and bad != 'Instrument': errors.append('%s still claims a native app: %s' % (f, bad))
 if os.path.exists('assets/login.js'): errors.append('assets/login.js should not exist')
 for n in notes: print('note  ' + n)
 if errors:
