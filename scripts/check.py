@@ -77,6 +77,14 @@ for _dirpath, _d, _files in os.walk(PUB):
                 errors.append('%s has an inline script' % _f)
             if re.search(r'\son[a-z]+\s*=\s*["\']', _h): errors.append('%s has an inline event handler' % _f)
 
+# The enquiry form must post JSON to the app through the site's own address, never to a third party or the page itself.
+_cj = open(os.path.join(ROOT, 'src', 'assets', 'js', 'contact.js'), encoding='utf-8').read()
+if "fetch('/api/enquiry'" not in _cj or "fetch('/'" in _cj: errors.append('contact.js must post to /api/enquiry')
+if re.search(r'https?://', re.sub(r"'https?://[^']*'", '', _cj.split('mailto:')[0]).replace('http://www', '')) and "fetch('http" in _cj: errors.append('contact.js posts to an outside address')
+_rw = [r['source'] for r in _json.load(open(os.path.join(ROOT, 'vercel.json'))).get('rewrites', [])]
+for _need in ('/api/plans', '/api/enquiry'):
+    if _need not in _rw: errors.append('vercel.json has no rewrite for %s' % _need)
+
 if errors:
     print('\n'.join('FAIL ' + e for e in errors)); sys.exit(1)
 print('ok  all static checks passed')

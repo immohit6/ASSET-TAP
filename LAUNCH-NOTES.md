@@ -62,3 +62,13 @@ Unit tests (pricing validation, GST, timeouts, calculator), static checks (links
 privileged keys), and browser tests on every page at 1440, 820 and 390 px: navigation, every demo workflow, all pricing states,
 the contact form, the calculator, keyboard navigation, axe-core WCAG 2.2 AA (0 violations), and layout shift.
 Not tested: a real form delivery, the production catalogue, Safari/Firefox (Chromium only), real-network Core Web Vitals.
+
+
+## Wiring to the AssetTap app (12 Dec 2026)
+
+- **Pricing** is read from the app's `GET /api/plans` through a Vercel rewrite in `vercel.json`, so the browser only talks to this site (`connect-src 'self'`). Prices, order, setup fees and "unlimited" come from the app, so they match checkout. Checkout buttons appear only when the app says the plan can be bought and only for live mode (or test mode on a staging build).
+- **Enquiry form** posts JSON to `/api/enquiry`, rewritten to the app, which stores it in the database (owner console list). Netlify Forms is no longer used. The app needs `ENQUIRY_ALLOWED_ORIGINS` set to this site's exact https address, otherwise it answers 503.
+- **Before launch** change both rewrite destinations in `vercel.json` from the staging app to the production app. A production build with `SITE_URL` set refuses to run while a destination still contains "staging".
+- **Preview project:** set `ASSETTAP_ENV=staging` in its Vercel settings so it reads the staging config (noindex, staging sign-in and sign-up links).
+- **Security:** content policy is `script-src 'self'` (no inline scripts), `connect-src 'self'`; every link setting must be https; static checks fail the build if the policy is loosened or an inline script appears.
+- Blocker 4 (form delivery) is replaced by: confirm one real enquiry reaches the owner console list on staging. E-mail notification waits for the provider (AU-04).

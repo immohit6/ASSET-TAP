@@ -6,6 +6,7 @@
   var $ = function (s) { return document.getElementById(s); };
   var q = new URLSearchParams(location.search);
   var cfg = window.ASSETTAP_CONFIG || {};
+  var openedAt = Date.now();
 
   // ---- prefill (plan, equipment count, facilities, enquiry type). Values are validated, never trusted.
   var type = q.get('type');
@@ -53,11 +54,26 @@
     status.className = 'status-msg'; status.textContent = 'Sending…'; btn.disabled = true; btn.setAttribute('aria-busy', 'true');
     var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
-    fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString(), signal: ctl ? ctl.signal : undefined })
-      .then(function (res) { clearTimeout(timer); if (!res.ok) throw new Error('status ' + res.status); location.href = 'thanks.html'; })
-      .catch(function () {
+    var TYPES = { demo: 'demo', multisite: 'multi_site', question: 'general' };
+    var chosen = form.querySelector('input[name="enquiry"]:checked');
+    var toInt = function (v) { return /^\d{1,7}$/.test(String(v).trim()) ? parseInt(v, 10) : undefined; };
+    var sector = $('sector') && $('sector').value ? 'Type of facility: ' + $('sector').value + '\n\n' : '';
+    var payload = {
+      type: TYPES[chosen ? chosen.value : 'demo'] || 'general',
+      name: $('name').value, email: $('email').value, organisation: $('org').value,
+      message: (sector + $('message').value).slice(0, 2000),
+      website: (form.querySelector('input[name="bot-field"]') || {}).value || '',
+      elapsed_ms: Date.now() - openedAt
+    };
+    var pl = $('plan-field').value; if (pl) payload.plan = pl;
+    var eqv = toInt($('equipment').value); if (eqv) payload.equipment = eqv;
+    var stv = toInt($('sites').value); if (stv) payload.facilities = stv;
+    var src = $('source-field').value; if (/^\/[A-Za-z0-9\-_\/.]*$/.test(src)) payload.source = src.slice(0, 120);
+    fetch('/api/enquiry', { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: ctl ? ctl.signal : undefined })
+      .then(function (res) { clearTimeout(timer); if (res.status === 429) { throw new Error('busy'); } if (!res.ok) throw new Error('status ' + res.status); location.href = 'thanks.html'; })
+      .catch(function (err) {
         clearTimeout(timer); btn.disabled = false; btn.removeAttribute('aria-busy');
-        status.className = 'status-msg is-err'; status.textContent = 'We could not send that. Nothing was lost, so please try again.';
+        status.className = 'status-msg is-err'; status.textContent = err && err.message === 'busy' ? 'We are getting a lot of enquiries from your network right now. Please try again in a little while' + (cfg.contactEmail ? ', or email us.' : '.') : 'We could not send that. Nothing was lost, so please try again.';
         var m = mailto(); if (m) { fallback.hidden = false; fallback.innerHTML = 'Or <a href="' + m.replace(/"/g, '&quot;') + '">send it by email instead</a>.'; }
       });
   });

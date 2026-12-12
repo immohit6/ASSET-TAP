@@ -63,6 +63,10 @@
     {
       "source": "/api/plans",
       "destination": "https://assettap-staging.vercel.app/api/plans"
+    },
+    {
+      "source": "/api/enquiry",
+      "destination": "https://assettap-staging.vercel.app/api/enquiry"
     }
   ]
 }
