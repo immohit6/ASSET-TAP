@@ -44,6 +44,14 @@
     {
       "source": "/api/enquiry",
       "destination": "https://assettap-staging.vercel.app/api/enquiry"
+    },
+    {
+      "source": "/api/company",
+      "destination": "https://assettap-staging.vercel.app/api/company"
+    },
+    {
+      "source": "/api/legal/:doc",
+      "destination": "https://assettap-staging.vercel.app/api/legal/:doc"
     }
   ]
 }

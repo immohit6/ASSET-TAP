@@ -14,7 +14,7 @@ else:
     if "connect-src 'self'" not in c: errors.append("connect-src must be 'self'")
     if 'netlify.toml' and c not in open('netlify.toml').read(): errors.append('netlify.toml CSP differs from vercel.json')
 src = [r['source'] for r in vj.get('rewrites', [])]
-for need in ('/api/plans', '/api/enquiry'):
+for need in ('/api/plans', '/api/enquiry', '/api/company', '/api/legal/:doc'):
     if need not in src: errors.append('missing rewrite ' + need)
 cfg = open('assets/config.js').read()
 m = re.search(r"appUrl: '([^']*)'", cfg)
@@ -31,6 +31,12 @@ for f in sorted(glob.glob('*.html')):
     if p: errors.append('%s has %d unfilled [PLACEHOLDER] marker(s)' % (f, p))
     for bad in ('Download for iPhone', 'Download for Android', 'App Store', 'Google Play', 'Instrument'):
         if bad in h and bad != 'Instrument': errors.append('%s still claims a native app: %s' % (f, bad))
+for f in sorted(glob.glob('*.html')):
+    if 'assets/company.js' not in open(f, encoding='utf-8').read(): errors.append(f + ' does not load assets/company.js')
+for js in ('assets/company.js', 'assets/legal.js'):
+    t = open(js, encoding='utf-8').read()
+    for bad in ('innerHTML', 'outerHTML', 'insertAdjacentHTML', 'document.write', 'eval(', 'new Function', 'localStorage', 'document.cookie'):
+        if bad in t: errors.append('%s uses %s' % (js, bad))
 if os.path.exists('assets/login.js'): errors.append('assets/login.js should not exist')
 for n in notes: print('note  ' + n)
 if errors:

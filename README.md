@@ -44,3 +44,10 @@ Pages use inline styles for layout, so edit copy directly in each `.html` file. 
 - **Contact form** posts JSON to `/api/enquiry` (rewritten to the app, which stores it). The app needs `ENQUIRY_ALLOWED_ORIGINS` set to this site's exact https address.
 - **Before launch:** change `appUrl` and `env` in `assets/config.js`, and both rewrite destinations in `vercel.json`, from the staging app to the production app. Fill every `[PLACEHOLDER]` (run `python3 tests/check.py` to list them) and remove pages or claims that are not true for AssetTap (tags shop, app download, customer quotes, integrations, careers).
 - **Checks:** `npm test` runs the pricing tests and the security checks (no password fields, no inline scripts, strict content policy, no insecure links, rewrites present).
+
+## Company details and Terms / Privacy (from the owner portal)
+- **Company details** come from the app's `GET /api/company` through the rewrite in `vercel.json`. `assets/company.js` fills the footer line (legal name and ABN), the contact page (email, phone, hours, address) and the Help, Security and Legal email links. Only details the owner ticked "Show on the public website" are returned. If the request fails or a detail is missing, the built-in text stays.
+- **Terms and Privacy** come from `GET /api/legal/:doc` (`terms` or `privacy`). `assets/legal.js` rebuilds the structured blocks as text nodes (never HTML) and keeps only https and mailto links. Until the owner publishes a version, the Legal page keeps its built-in "being finalised" text.
+- Both scripts use `textContent` only, send no cookies and have no inline script, so the CSP is unchanged. `tests/check.py` fails if either script ever uses `innerHTML`, `eval` or storage.
+- Before launch, change the two rewrite destinations (and `/api/plans`, `/api/enquiry`) to the production app.
+
