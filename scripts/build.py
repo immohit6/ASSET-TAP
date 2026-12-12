@@ -36,6 +36,18 @@ for k in ('cataloguePublicKey',):
             if payload.get('role') not in (None, 'anon'): sys.exit('Refusing to build: key role is %r, only anon is allowed.' % payload.get('role'))
         except ValueError: pass
 
+# Safety: every link target that reaches the browser must be https (or a site-relative path). No javascript:, data: or http:.
+import re as _re
+_https = _re.compile(r'^https://[A-Za-z0-9.-]+(:\d+)?(/[^\s"<>\\]*)?$')
+_path = _re.compile(r'^/(?!/)[^\s"<>\\]*$')
+for k in ('siteUrl', 'catalogueUrl', 'staffSignInUrl', 'managerSignInUrl', 'subscribeUrl', 'privacyUrl', 'termsUrl'):
+    v = cfg.get(k, '')
+    ok = bool(_https.match(v)) or (k not in ('siteUrl', 'catalogueUrl') and bool(_path.match(v)))
+    if v and not ok:
+        sys.exit('Refusing to build: %s must be an https:// address (got %r).' % (k, v[:60]))
+if cfg.get('contactEmail') and not _re.match(r'^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$', cfg['contactEmail']):
+    sys.exit('Refusing to build: contactEmail is not a plain email address.')
+
 warnings = []
 if not SITE: warnings.append('siteUrl is not set: canonical URLs, social previews and the sitemap are omitted, and the build is noindex.')
 if ENV == 'production' and not cfg.get('catalogueUrl'): warnings.append('No catalogue configured: pricing runs in enquiry mode.')

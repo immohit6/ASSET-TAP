@@ -61,6 +61,22 @@ for root, _, files in os.walk(PUB):
             c = open(os.path.join(root, f), encoding='utf-8', errors='ignore').read()
             if re.search(r'service_role|sb_secret_', c): errors.append('%s: privileged key reference' % os.path.relpath(os.path.join(root, f), PUB))
 print('checked %d pages' % len(pages))
+# Security: the content policy must not allow inline scripts, and no page may contain one (JSON-LD data blocks are not executable).
+import json as _json
+_csp = [h['value'] for h in _json.load(open(os.path.join(ROOT, 'vercel.json')))['headers'][0]['headers'] if h['key'] == 'Content-Security-Policy'][0]
+_script_src = [d for d in _csp.split(';') if d.strip().startswith('script-src')][0]
+if "'unsafe-inline'" in _script_src or "'unsafe-eval'" in _script_src: errors.append("vercel.json CSP script-src allows inline or eval")
+if 'connect-src \'self\'' not in _csp or '*' in _csp: errors.append("vercel.json CSP must not use wildcards and connect-src must be 'self'")
+_net = open(os.path.join(ROOT, 'netlify.toml')).read()
+if _csp not in _net: errors.append("netlify.toml CSP differs from vercel.json")
+for _dirpath, _d, _files in os.walk(PUB):
+    for _f in _files:
+        if _f.endswith('.html'):
+            _h = open(os.path.join(_dirpath, _f), encoding='utf-8').read()
+            for _m in re.finditer(r'<script(?![^>]*\bsrc=)(?![^>]*application/ld\+json)[^>]*>', _h):
+                errors.append('%s has an inline script' % _f)
+            if re.search(r'\son[a-z]+\s*=\s*["\']', _h): errors.append('%s has an inline event handler' % _f)
+
 if errors:
     print('\n'.join('FAIL ' + e for e in errors)); sys.exit(1)
 print('ok  all static checks passed')
