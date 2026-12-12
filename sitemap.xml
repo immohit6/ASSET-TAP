@@ -1,19 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://YOUR-DOMAIN.com/</loc></url>
-  <url><loc>https://YOUR-DOMAIN.com/product.html</loc></url>
-  <url><loc>https://YOUR-DOMAIN.com/pricing.html</loc></url>
-  <url><loc>https://YOUR-DOMAIN.com/tags.html</loc></url>
-  <url><loc>https://YOUR-DOMAIN.com/solutions.html</loc></url>
-  <url><loc>https://YOUR-DOMAIN.com/integrations.html</loc></url>
-  <url><loc>https://YOUR-DOMAIN.com/security.html</loc></url>
-  <url><loc>https://YOUR-DOMAIN.com/customers.html</loc></url>
-  <url><loc>https://YOUR-DOMAIN.com/docs.html</loc></url>
-  <url><loc>https://YOUR-DOMAIN.com/download.html</loc></url>
-  <url><loc>https://YOUR-DOMAIN.com/about.html</loc></url>
-  <url><loc>https://YOUR-DOMAIN.com/careers.html</loc></url>
-  <url><loc>https://YOUR-DOMAIN.com/contact.html</loc></url>
-  <url><loc>https://YOUR-DOMAIN.com/signup.html</loc></url>
-  <url><loc>https://YOUR-DOMAIN.com/dashboard.html</loc></url>
-  <url><loc>https://YOUR-DOMAIN.com/legal.html</loc></url>
+  <url><loc>https://asset-tap.vercel.app/</loc></url>
+  <url><loc>https://asset-tap.vercel.app/product.html</loc></url>
+  <url><loc>https://asset-tap.vercel.app/pricing.html</loc></url>
+  <url><loc>https://asset-tap.vercel.app/tags.html</loc></url>
+  <url><loc>https://asset-tap.vercel.app/solutions.html</loc></url>
+  <url><loc>https://asset-tap.vercel.app/integrations.html</loc></url>
+  <url><loc>https://asset-tap.vercel.app/security.html</loc></url>
+  <url><loc>https://asset-tap.vercel.app/customers.html</loc></url>
+  <url><loc>https://asset-tap.vercel.app/docs.html</loc></url>
+  <url><loc>https://asset-tap.vercel.app/download.html</loc></url>
+  <url><loc>https://asset-tap.vercel.app/about.html</loc></url>
+  <url><loc>https://asset-tap.vercel.app/contact.html</loc></url>
+  <url><loc>https://asset-tap.vercel.app/signup.html</loc></url>
+  <url><loc>https://asset-tap.vercel.app/dashboard.html</loc></url>
+  <url><loc>https://asset-tap.vercel.app/legal.html</loc></url>
 </urlset>

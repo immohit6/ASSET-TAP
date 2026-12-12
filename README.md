@@ -25,7 +25,7 @@ python3 -m http.server 8000
 ## Before you launch
 
 1. Search every file for `[` placeholders, such as `[YOUR PRICE]`, `[CUSTOMER QUOTE]`, `[SALES EMAIL]`, `[ADDRESS]`, `[CONFIRM ...]`, and fill them with real facts.
-2. Replace `YOUR-DOMAIN.com` in every page's `<head>`, `robots.txt` and `sitemap.xml` with your real domain.
+2. Replace `asset-tap.vercel.app` in every page's `<head>`, `robots.txt` and `sitemap.xml` with your real domain.
 3. Write real privacy and terms text in `legal.html`. Have a lawyer review it.
 4. Point the download buttons in `download.html` and `index.html` at your App Store and Google Play links.
 5. `signup.html` posts to a form and shows `thanks.html`. To use real accounts, change the form `action` to your app's sign-up URL. `dashboard.html` is a static mock, so link "Sign in" to your real web app.
