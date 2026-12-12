@@ -5,22 +5,22 @@
   var P = { use: pill('#DDE5FF', '#1B33B8'), free: pill('#D6F5E3', '#0B5A2E'), due: pill('#FFE8B8', '#7A4A00') };
   var D = { use: '#2447F5', free: '#1E9E5A', due: '#FFB800' };
   var base = [
-    { name: 'Hilti TE 70 Rotary Hammer', tag: 'AT-04F2', status: 'In use', p: 'use', who: 'M. Reyes', where: 'Level 3, Bay 3', service: 'In 14 days', action: 'Check in', x: 22, y: 30, history: [
-      { t: 'Today 08:12', text: 'M. Reyes checked it out at the yard' }, { t: 'Today 08:40', text: 'Tapped at Level 3, Bay 3' }, { t: 'Mon 16:55', text: 'Returned to the workshop by J. Okafor' }] },
-    { name: 'ThinkPad T14, Design', tag: 'AT-7710', status: 'Available', p: 'free', who: 'Unassigned', where: 'IT cage', service: 'None due', action: 'Check out', x: 74, y: 22, history: [
-      { t: 'Today 07:30', text: 'Returned by S. Patel' }, { t: 'Fri 09:05', text: 'Checked out by S. Patel' }, { t: 'Last week', text: 'Battery swapped in the IT cage' }] },
-    { name: 'Transit Van 2', tag: 'AT-22C9', status: 'Service due', p: 'due', who: 'J. Okafor', where: 'Yard', service: 'Overdue 3 days', action: 'Send to repair', x: 40, y: 76, history: [
-      { t: 'Today 06:50', text: 'Parked in the yard by J. Okafor' }, { t: 'Tue 17:20', text: 'Service flagged overdue' }, { t: 'Mon 07:10', text: 'Checked out by J. Okafor' }] },
-    { name: 'Makita Table Saw', tag: 'AT-9B31', status: 'In use', p: 'use', who: 'D. Chen', where: 'Workshop', service: 'In 30 days', action: 'Check in', x: 74, y: 52, history: [
-      { t: 'Today 09:02', text: 'D. Chen checked it out' }, { t: 'Wed 15:40', text: 'Blade replaced' }, { t: 'Last week', text: 'Returned to the workshop' }] },
-    { name: 'Scissor Lift SL-4', tag: 'AT-31E8', status: 'Available', p: 'free', who: 'Unassigned', where: 'Yard', service: 'In 9 days', action: 'Check out', x: 84, y: 78, history: [
-      { t: 'Yesterday', text: 'Inspection passed by A. Novak' }, { t: 'Mon 14:15', text: 'Returned by M. Reyes' }, { t: 'Last week', text: 'Moved to the east yard' }] }
+    { name: 'DD cabinet key', tag: 'AT-0DD1', status: 'In use', p: 'use', who: 'RN S. Patel', where: 'Ward 2', service: 'Handover due 14:00', action: 'Hand over', x: 22, y: 30, history: [
+      { t: 'Today 07:00', text: 'Handed over by RN A. Novak to RN S. Patel' }, { t: 'Yesterday 19:00', text: 'Accepted by RN A. Novak at night handover' }, { t: 'Yesterday 07:02', text: 'Accepted by RN S. Patel at morning handover' }] },
+    { name: 'Medication fridge key', tag: 'AT-0FK2', status: 'Available', p: 'free', who: 'Unassigned', where: 'Medication room', service: 'Next check tonight', action: 'Check out', x: 74, y: 22, history: [
+      { t: 'Today 06:55', text: 'Returned by EN L. Nguyen' }, { t: 'Yesterday 18:10', text: 'Checked out by EN L. Nguyen' }, { t: 'Mon 07:05', text: 'Returned by RN A. Novak' }] },
+    { name: 'Patient hoist H-4', tag: 'AT-0H04', status: 'Service due', p: 'due', who: 'Wing B', where: 'Wing B', service: 'Overdue 3 days', action: 'Send to repair', x: 40, y: 76, history: [
+      { t: 'Today 06:50', text: 'Seen in Wing B corridor' }, { t: 'Tue 17:20', text: 'Safety check flagged overdue' }, { t: 'Last month', text: 'Safety check passed by facilities' }] },
+    { name: 'Obs machine 3', tag: 'AT-0B03', status: 'Available', p: 'free', who: 'Unassigned', where: 'Equipment store', service: 'Calibration in 30 days', action: 'Check out', x: 74, y: 46, history: [
+      { t: 'Today 08:20', text: 'Returned to the equipment store by EN L. Nguyen' }, { t: 'Today 06:10', text: 'Taken to Ward 2 for the morning round' }, { t: 'Last week', text: 'Calibration passed' }] },
+    { name: 'Ward 2 duty phone', tag: 'AT-0P12', status: 'In use', p: 'use', who: 'RN M. Osei', where: 'Wing B', service: 'Battery check Friday', action: 'Hand over', x: 84, y: 78, history: [
+      { t: 'Today 07:01', text: 'Handed over by RN A. Novak to RN M. Osei' }, { t: 'Yesterday 19:00', text: 'Charged and returned to the nurses station' }, { t: 'Mon 07:00', text: 'Handed over to RN A. Novak' }] }
   ];
   var ucs = [
-    { label: 'Construction', title: 'Know which crew has the saw.', body: 'Tools walk off sites every week. A tap at the gate and at the bay keeps every drill, lift and laser level accounted for.', points: [{ t: 'Check tools out to a crew in one tap' }, { t: 'Flag overdue returns by end of shift' }, { t: 'Log inspections for lifts and ladders' }] },
-    { label: 'IT and offices', title: 'Laptops, monitors and badges, all found.', body: 'Hand out hardware without a form. Tap on handover, tap on return, and keep a clean record for every employee.', points: [{ t: 'Assign devices to people, not desks' }, { t: 'Track warranty and refresh dates' }, { t: 'Offboard a leaver with a single audit' }] },
-    { label: 'Fleet', title: 'Every vehicle, every service, on time.', body: 'Tag the van, the trailer and the fuel card. Service reminders follow mileage or date, and drivers tap in at the start of a shift.', points: [{ t: 'Service reminders by date or use' }, { t: 'Driver check-in and check-out' }, { t: 'Full history for resale and insurance' }] },
-    { label: 'Events', title: 'Load in. Load out. Nothing left behind.', body: 'Tap each case onto the truck and again at the venue. The load-out audit takes minutes, and missing gear shows before the doors close.', points: [{ t: 'Pack lists that update as you tap' }, { t: 'Venue and truck locations' }, { t: 'Damage notes with photos' }] }
+    { label: 'Aged care', title: 'Every key, phone and hoist, accounted for at handover.', body: 'Shifts change fast. A tap passes the DD keys, the duty phone and the medication round tablet from one nurse to the next, with a name and a time.', points: [{ t: 'Shift handover in two taps' }, { t: 'Alerts when a key or phone is not returned' }, { t: 'Safety-check reminders for hoists and beds' }] },
+    { label: 'Hospital wards', title: 'Find the obs machine before the round starts.', body: 'Shared equipment moves between wards all day. See where each item was last tapped and who had it.', points: [{ t: 'Last-seen location for shared equipment' }, { t: 'Calibration and service reminders' }, { t: 'Audit a whole ward in minutes' }] },
+    { label: 'Keys and medication', title: 'Know who held the keys, every time.', body: 'DD cabinet, medication fridge and treatment room keys each get a tag. Every handover is logged with a name and a time.', points: [{ t: 'Named custody of every key' }, { t: 'Alert if a key is not returned by end of shift' }, { t: 'A history that cannot be edited' }] },
+    { label: 'Community care', title: 'Phones and kit that leave the building.', body: 'Support workers take phones, tablets and mobility aids out on visits. See what is out and who has it.', points: [{ t: 'Check devices out to a named worker' }, { t: 'Reminders to return and recharge' }, { t: 'A full record for each item' }] }
   ];
   var S = { sel: 0, tick: 0, uc: 0 };
 
