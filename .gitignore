@@ -2,3 +2,6 @@
 node_modules/
 .vercel
 .netlify
+
+# private owner page: keep out of the public repo
+owner-*.html
