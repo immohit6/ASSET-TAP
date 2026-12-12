@@ -1,0 +1,8 @@
+{ "published": true, "currency": "AUD", "purchaseAvailable": false, "gst": { "treatment": "exclusive", "ratePercent": 10 },
+  "plans": [
+    { "name": "Test Large", "status": "approved", "equipmentLimit": 200, "monthlyCents": 30000, "annualCents": 300000, "setupFeeCents": 0 },
+    { "name": "Test Small", "status": "approved", "equipmentLimit": 25, "monthlyCents": 10000, "annualCents": 100000, "setupFeeCents": 50000 },
+    { "name": "Test Review", "status": "under_review", "equipmentLimit": 60, "monthlyCents": 99900 },
+    { "name": "Test Mid", "status": "approved", "equipmentLimit": 80, "monthlyCents": 20000, "annualCents": 200000, "gst": { "treatment": "inclusive", "ratePercent": 10 } },
+    { "name": "Test Unlimited", "status": "approved", "equipmentLimit": null, "monthlyCents": 90000 }
+  ] }

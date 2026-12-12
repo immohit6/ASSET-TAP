@@ -1,0 +1,10 @@
+{
+  "_readme": "Paste the approved published catalogue here. Only plans with status \"approved\" are shown or recommended. Leave published false (or plans empty) to keep the site in enquiry mode. Amounts are integer cents. See README.md for the full schema.",
+  "published": false,
+  "version": "",
+  "currency": "AUD",
+  "purchaseAvailable": false,
+  "gst": { "treatment": "exclusive", "ratePercent": 10 },
+  "gstNote": "",
+  "plans": []
+}

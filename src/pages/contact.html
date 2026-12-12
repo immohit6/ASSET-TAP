@@ -1,0 +1,18 @@
+---
+title: Contact
+description: Book an AssetTap demo, ask about pricing or start a multi-site enquiry for your hospital or aged-care group.
+nav: contact
+scripts: contact
+---
+<section class="page-hero"><div class="wrap"><div class="stack"><h1>Talk to us</h1><p class="lede">Book a demo, ask about pricing or plan a rollout across several facilities. We reply by email.</p></div></div></section>
+<section class="section"><div class="wrap" style="max-width:760px">
+  <form class="form card" name="enquiry" method="POST" action="thanks.html" data-netlify="true" netlify-honeypot="bot-field">
+    <input type="hidden" name="form-name" value="enquiry"><p class="hp"><label>Leave this blank <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <fieldset class="field"><legend>What would you like to do?</legend><div class="choices"><label><input type="radio" name="enquiry" value="demo" checked> Book a demo</label><label><input type="radio" name="enquiry" value="multisite"> Multi-site enquiry</label><label><input type="radio" name="enquiry" value="question"> Ask a question</label></div></fieldset>
+    <div class="grid g2"><div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" required></div><div class="field"><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required></div></div>
+    <div class="grid g2"><div class="field"><label for="org">Organisation</label><input id="org" name="organisation" type="text" autocomplete="organization" required></div><div class="field"><label for="sector">Type of facility</label><select id="sector" name="sector"><option>Hospital</option><option>Aged care</option><option>Both</option></select></div></div>
+    <div class="grid g2"><div class="field"><label for="sites">Number of facilities</label><input id="sites" name="sites" type="number" min="1" inputmode="numeric"></div><div class="field"><label for="equipment">Roughly how many items of equipment?</label><input id="equipment" name="equipment" type="number" min="1" inputmode="numeric"></div></div>
+    <div class="field"><label for="message">Anything we should know?</label><textarea id="message" name="message"></textarea></div>
+    <button class="btn btn-primary" type="submit" style="align-self:flex-start">Send enquiry</button>
+  </form>
+</div></section>

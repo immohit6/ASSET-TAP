@@ -1,0 +1,10 @@
+{
+  "name": "assettap-site",
+  "private": true,
+  "description": "AssetTap public website. Static pages built from src/ into public/.",
+  "scripts": {
+    "build": "python3 scripts/build.py",
+    "test": "node tests/pricing.test.mjs",
+    "serve": "python3 -m http.server 8000 --directory public"
+  }
+}
