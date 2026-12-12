@@ -36,7 +36,7 @@
         <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#fff"/><circle cx="17" cy="19" r="3.2" fill="#2447F5"/><path d="M10.5 15a9 9 0 0 1 13 0" stroke="#070B16" stroke-width="2" stroke-linecap="round"/><path d="M7.5 11.5a13.5 13.5 0 0 1 19 0" stroke="#070B16" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/></svg>
         Asset Tap
       </a>
-      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:28px;font-size:15px;font-weight:500;color:#C9D1E3">
+      <div class="nav" style="display:flex;flex-wrap:wrap;align-items:center;gap:28px;font-size:15px;font-weight:500;color:#C9D1E3">
         <a href="product.html">Product</a><a href="solutions.html">Solutions</a><a href="tags.html">QR labels</a><a href="pricing.html">Pricing</a><a href="docs.html">Help</a><a href="about.html">About</a>
         <a href="signup.html" data-app-path="/signup" style="background:#fff;color:#070B16;padding:12px 20px;border-radius:999px;font-weight:600">Get started</a>
       </div>
@@ -107,13 +107,13 @@
   <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:stretch">
     <div style="flex:2 1 560px;min-width:0;position:relative;height:440px;background:#fff;border:1px solid #D9DEE7;border-radius:28px;overflow:hidden;background-image:linear-gradient(#EEF1F6 1px,transparent 1px),linear-gradient(90deg,#EEF1F6 1px,transparent 1px);background-size:40px 40px">
       <div style="position:absolute;left:3%;top:6%;width:42%;height:44%;border:1.5px dashed #AEB8CC;border-radius:16px"></div>
-      <div style="position:absolute;left:3%;top:9%;padding:0 12px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.08em;color:#4A5468">WARD 2</div>
+      <div class="maplbl" style="position:absolute;left:3%;top:9%;padding:0 12px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.08em;color:#4A5468">WARD 2</div>
       <div style="position:absolute;left:50%;top:6%;width:47%;height:30%;border:1.5px dashed #AEB8CC;border-radius:16px"></div>
-      <div style="position:absolute;left:50%;top:9%;padding:0 12px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.08em;color:#4A5468">MEDICATION ROOM</div>
+      <div class="maplbl" style="position:absolute;left:50%;top:9%;padding:0 12px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.08em;color:#4A5468">MEDICATION ROOM</div>
       <div style="position:absolute;left:50%;top:42%;width:47%;height:20%;border:1.5px dashed #AEB8CC;border-radius:16px"></div>
-      <div style="position:absolute;left:50%;top:45%;padding:0 12px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.08em;color:#4A5468">EQUIPMENT STORE</div>
+      <div class="maplbl" style="position:absolute;left:50%;top:45%;padding:0 12px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.08em;color:#4A5468">EQUIPMENT STORE</div>
       <div style="position:absolute;left:3%;top:58%;width:94%;height:36%;border:1.5px dashed #AEB8CC;border-radius:16px"></div>
-      <div style="position:absolute;left:3%;top:86%;padding:0 12px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.08em;color:#4A5468">WING B AND FOYER</div>
+      <div class="maplbl" style="position:absolute;left:3%;top:86%;padding:0 12px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.08em;color:#4A5468">WING B AND FOYER</div>
       <div style="display:contents" data-list="assets" data-as="a"><template>
         <button data-act="pickAsset" data-i="{{$index}}" aria-label="{{a.pinLabel}}" style="{{a.pinStyle}}"><span style="{{a.dotStyle}}"></span><span style="{{a.tagStyle}}">{{a.tag}}</span></button>
       </template></div>
@@ -209,14 +209,14 @@
 <!-- COMPARE -->
 <div style="max-width:1264px;width:100%;margin:0 auto;padding:56px 48px 104px;box-sizing:border-box;display:flex;flex-direction:column;gap:32px">
   <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:48px;line-height:1;letter-spacing:-0.035em">Spreadsheet versus a scan</h2>
-  <div style="overflow-x:auto;background:#fff;border:1px solid #D9DEE7;border-radius:24px">
-    <div style="min-width:640px">
-      <div style="display:flex;gap:16px;padding:18px 28px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.08em;color:#4A5468;border-bottom:1px solid #E1E5EC"><span style="flex:2"></span><span style="flex:3">SPREADSHEET</span><span style="flex:3;color:#2447F5">ASSET TAP</span></div>
-      <div style="display:flex;gap:16px;padding:20px 28px;border-bottom:1px solid #EEF1F5;font-size:16px"><span style="flex:2;font-weight:600">Find an item</span><span style="flex:3;color:#4A5468">Scroll, search, guess</span><span style="flex:3;font-weight:500">Scan it or open the live board</span></div>
-      <div style="display:flex;gap:16px;padding:20px 28px;border-bottom:1px solid #EEF1F5;font-size:16px"><span style="flex:2;font-weight:600">Who has it</span><span style="flex:3;color:#4A5468">Ask around</span><span style="flex:3;font-weight:500">Shown on the live board</span></div>
-      <div style="display:flex;gap:16px;padding:20px 28px;border-bottom:1px solid #EEF1F5;font-size:16px"><span style="flex:2;font-weight:600">History</span><span style="flex:3;color:#4A5468">Overwritten each edit</span><span style="flex:3;font-weight:500">Every scan logged, never edited</span></div>
-      <div style="display:flex;gap:16px;padding:20px 28px;border-bottom:1px solid #EEF1F5;font-size:16px"><span style="flex:2;font-weight:600">In the field</span><span style="flex:3;color:#4A5468">Needs someone at a computer</span><span style="flex:3;font-weight:500">Phone camera or ward tablet</span></div>
-      <div style="display:flex;gap:16px;padding:20px 28px;font-size:16px"><span style="flex:2;font-weight:600">Recurring checks</span><span style="flex:3;color:#4A5468">Easy to forget</span><span style="flex:3;font-weight:500">Scheduled and shown on the board (Standard and up)</span></div>
+  <div class="cmp" style="overflow-x:auto;background:#fff;border:1px solid #D9DEE7;border-radius:24px">
+    <div class="cmp-in" style="min-width:640px">
+      <div class="cmp-head" style="display:flex;gap:16px;padding:18px 28px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.08em;color:#4A5468;border-bottom:1px solid #E1E5EC"><span style="flex:2"></span><span style="flex:3">SPREADSHEET</span><span style="flex:3;color:#2447F5">ASSET TAP</span></div>
+      <div class="cmp-row" style="display:flex;gap:16px;padding:20px 28px;border-bottom:1px solid #EEF1F5;font-size:16px"><span style="flex:2;font-weight:600">Find an item</span><span style="flex:3;color:#4A5468">Scroll, search, guess</span><span style="flex:3;font-weight:500">Scan it or open the live board</span></div>
+      <div class="cmp-row" style="display:flex;gap:16px;padding:20px 28px;border-bottom:1px solid #EEF1F5;font-size:16px"><span style="flex:2;font-weight:600">Who has it</span><span style="flex:3;color:#4A5468">Ask around</span><span style="flex:3;font-weight:500">Shown on the live board</span></div>
+      <div class="cmp-row" style="display:flex;gap:16px;padding:20px 28px;border-bottom:1px solid #EEF1F5;font-size:16px"><span style="flex:2;font-weight:600">History</span><span style="flex:3;color:#4A5468">Overwritten each edit</span><span style="flex:3;font-weight:500">Every scan logged, never edited</span></div>
+      <div class="cmp-row" style="display:flex;gap:16px;padding:20px 28px;border-bottom:1px solid #EEF1F5;font-size:16px"><span style="flex:2;font-weight:600">In the field</span><span style="flex:3;color:#4A5468">Needs someone at a computer</span><span style="flex:3;font-weight:500">Phone camera or ward tablet</span></div>
+      <div class="cmp-row" style="display:flex;gap:16px;padding:20px 28px;font-size:16px"><span style="flex:2;font-weight:600">Recurring checks</span><span style="flex:3;color:#4A5468">Easy to forget</span><span style="flex:3;font-weight:500">Scheduled and shown on the board (Standard and up)</span></div>
     </div>
   </div>
 </div>
