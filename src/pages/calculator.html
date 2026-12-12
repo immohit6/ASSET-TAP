@@ -1,0 +1,37 @@
+---
+title: What does missing equipment cost?
+description: Estimate the annual cost of lost shared equipment and time spent searching for it, using your own numbers. An estimate of current cost, not a promise of savings.
+nav: pricing
+scripts: calculator
+---
+<section class="page-hero"><div class="wrap"><div class="stack"><p class="eyebrow">Cost calculator</p><h1>What does missing equipment cost you each year?</h1><p class="lede">Enter your own numbers. The calculator estimates what lost devices and time spent searching cost you today. It does not predict what AssetTap would save.</p></div></div></section>
+<section class="section"><div class="wrap calc">
+  <form id="calc" class="card form" novalidate aria-describedby="calc-note">
+    <div class="row between"><h2 style="font-size:1.4rem">Your numbers</h2><button class="btn btn-line btn-sm" type="button" id="calc-reset">Reset to examples</button></div>
+    <p id="calc-note" class="divider-note">The starting values are examples only. Replace them with your own.</p>
+    <div class="grid g2">
+      <div class="field"><label for="c-devices">Shared devices (phones, radios, keys, tablets)</label><input id="c-devices" name="devices" type="number" min="0" inputmode="numeric" value="120"><small class="err" id="e-devices" role="alert"></small></div>
+      <div class="field"><label for="c-cost">Average replacement cost per device (AUD)</label><input id="c-cost" name="cost" type="number" min="0" inputmode="decimal" value="450"><small class="err" id="e-cost" role="alert"></small></div>
+      <div class="field"><label for="c-lost">Devices lost or replaced each year</label><input id="c-lost" name="lost" type="number" min="0" inputmode="numeric" value="10"><small class="err" id="e-lost" role="alert"></small></div>
+      <div class="field"><label for="c-sites">Number of facilities</label><input id="c-sites" name="sites" type="number" min="1" inputmode="numeric" value="2"><small class="err" id="e-sites" role="alert"></small></div>
+      <div class="field"><label for="c-mins">Minutes spent searching for equipment, per facility, per day</label><input id="c-mins" name="mins" type="number" min="0" inputmode="numeric" value="30"><small class="err" id="e-mins" role="alert"></small></div>
+      <div class="field"><label for="c-rate">Estimated hourly staff cost (AUD)</label><input id="c-rate" name="rate" type="number" min="0" inputmode="decimal" value="55"><small class="err" id="e-rate" role="alert"></small></div>
+    </div>
+    <details class="assume"><summary>Assumptions you can change</summary>
+      <div class="field"><label for="c-days">Days per year the facility operates</label><input id="c-days" name="days" type="number" min="1" max="366" inputmode="numeric" value="365"><small class="err" id="e-days" role="alert"></small></div>
+    </details>
+  </form>
+  <div class="stack-lg">
+    <div class="card out" aria-live="polite" id="calc-out"></div>
+    <div class="card card-tint stack" id="what-if">
+      <h3>What if you reduced these costs?</h3>
+      <p style="color:var(--ink)">Try your own assumption. This is a what-if, not a figure AssetTap promises or has measured.</p>
+      <div class="field"><label for="c-cut">Reduction you want to test (%)</label><input id="c-cut" type="number" min="0" max="100" inputmode="numeric" value="10"><small class="err" id="e-cut" role="alert"></small></div>
+      <div class="kv"><span>Potential annual difference at that reduction</span><strong class="mono" id="calc-save">—</strong></div>
+    </div>
+    <div class="stack"><a class="btn btn-primary" id="calc-cta" href="contact.html?type=demo">Talk to us about your numbers</a><a class="btn btn-line" href="pricing.html">See pricing</a></div>
+  </div>
+</div></section>
+<section class="section band-white"><div class="wrap prose"><h2>How this is calculated</h2>
+  <ul class="check"><li><strong>Lost devices</strong> = devices lost each year × average replacement cost.</li><li><strong>Time spent searching</strong> = minutes per day ÷ 60 × days per year × hourly staff cost × number of facilities.</li><li><strong>Estimated annual cost</strong> = lost devices + time spent searching.</li><li>The what-if applies the percentage you choose to that total. AssetTap has not measured or guaranteed any reduction.</li><li>It does not include the cost of AssetTap, the cost of disruption, or any clinical or safety impact. Nothing you enter leaves your browser.</li></ul>
+</div></section>

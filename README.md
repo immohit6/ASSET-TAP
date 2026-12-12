@@ -92,3 +92,7 @@ Amounts are whole cents. Monthly and annual totals are shown exactly as given, w
 - The demo uses a simple rule (due back 8 hours after collecting) and fictional staff. Real due times come from the app.
 - The Phone Dock appears only as a hardware concept.
 - Add privacy and terms pages (or links) and consider analytics.
+
+
+---
+See **LAUNCH-NOTES.md** for environments, launch blockers and items that need confirmation before going live.

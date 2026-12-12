@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Contact | AssetTap</title>
-<meta name="description" content="Book an AssetTap demo, ask about pricing or start a multi-site enquiry for your hospital or aged-care group.">
+<title>Book a demo or ask a question | AssetTap</title>
+<meta name="description" content="Book an AssetTap demo, ask about pricing or plan a multi-site rollout for your hospital or aged-care group. We reply by email.">
 <meta name="theme-color" content="#0F6B63">
-<link rel="canonical" href="https://www.YOUR-DOMAIN.com.au/contact.html">
+<meta name="robots" content="noindex">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AssetTap">
 <meta property="og:locale" content="en_AU">
-<meta property="og:title" content="Contact | AssetTap">
-<meta property="og:description" content="Book an AssetTap demo, ask about pricing or start a multi-site enquiry for your hospital or aged-care group.">
-<meta property="og:url" content="https://www.YOUR-DOMAIN.com.au/contact.html">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta property="og:title" content="Book a demo or ask a question | AssetTap">
+<meta property="og:description" content="Book an AssetTap demo, ask about pricing or plan a multi-site rollout for your hospital or aged-care group. We reply by email.">
+<link rel="preload" href="assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/schibsted-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 <script>document.documentElement.className+=' js'</script>
 </head>
@@ -30,30 +30,49 @@
     </a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="nav" id="site-nav" aria-label="Main">
-      <a href="how-it-works.html">How it works</a>
-      <a href="for-managers.html">For managers</a>
-      <a href="for-owners.html">For owners</a>
-      <a href="demo.html">Demo</a>
+      <a href="how-it-works.html">Product</a>
+      <a href="solutions.html">Solutions</a>
       <a href="pricing.html">Pricing</a>
-      <a href="about.html">About</a>
-      <a href="#" data-app="manager-signin" hidden>Manager sign in</a>
+      <a href="security.html">Security</a>
+      <a href="demo.html">Demo</a>
+      <a href="#" data-app="signin" hidden>Sign in</a>
       <a class="btn btn-primary btn-sm" href="contact.html?type=demo" aria-current="page">Book a demo</a>
     </nav>
   </div>
 </header>
 <main id="main">
-<section class="page-hero"><div class="wrap"><div class="stack"><h1>Talk to us</h1><p class="lede">Book a demo, ask about pricing or plan a rollout across several facilities. We reply by email.</p></div></div></section>
-<section class="section"><div class="wrap" style="max-width:760px">
-  <form class="form card" name="enquiry" method="POST" action="thanks.html" data-netlify="true" netlify-honeypot="bot-field">
-    <input type="hidden" name="form-name" value="enquiry"><p class="hp"><label>Leave this blank <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+<section class="page-hero"><div class="wrap"><div class="stack"><p class="eyebrow">Contact</p><h1>Book a demo or ask us anything</h1><p class="lede">Tell us about your facility and what you track. We reply by email, usually with a time for a short demo built around your wards or wings.</p></div></div></section>
+<section class="section"><div class="wrap contact-grid">
+  <form class="form card" id="enquiry-form" name="enquiry" method="POST" action="thanks.html" data-netlify="true" netlify-honeypot="bot-field" novalidate aria-describedby="privacy-note">
+    <input type="hidden" name="form-name" value="enquiry">
+    <input type="hidden" name="plan" id="plan-field"><input type="hidden" name="source" id="source-field">
+    <p class="hp" aria-hidden="true"><label>Leave this blank <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <div id="prefill" class="callout callout-neutral" hidden></div>
     <fieldset class="field"><legend>What would you like to do?</legend><div class="choices"><label><input type="radio" name="enquiry" value="demo" checked> Book a demo</label><label><input type="radio" name="enquiry" value="multisite"> Multi-site enquiry</label><label><input type="radio" name="enquiry" value="question"> Ask a question</label></div></fieldset>
-    <div class="grid g2"><div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" required></div><div class="field"><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required></div></div>
-    <div class="grid g2"><div class="field"><label for="org">Organisation</label><input id="org" name="organisation" type="text" autocomplete="organization" required></div><div class="field"><label for="sector">Type of facility</label><select id="sector" name="sector"><option>Hospital</option><option>Aged care</option><option>Both</option></select></div></div>
-    <div class="grid g2"><div class="field"><label for="sites">Number of facilities</label><input id="sites" name="sites" type="number" min="1" inputmode="numeric"></div><div class="field"><label for="equipment">Roughly how many items of equipment?</label><input id="equipment" name="equipment" type="number" min="1" inputmode="numeric"></div></div>
-    <div class="field"><label for="message">Anything we should know?</label><textarea id="message" name="message"></textarea></div>
-    <button class="btn btn-primary" type="submit" style="align-self:flex-start">Send enquiry</button>
+    <div class="grid g2">
+      <div class="field"><label for="name">Your name <span class="req">required</span></label><input id="name" name="name" type="text" autocomplete="name" required><small class="err" id="e-name"></small></div>
+      <div class="field"><label for="email">Work email <span class="req">required</span></label><input id="email" name="email" type="email" autocomplete="email" required><small class="err" id="e-email"></small></div>
+    </div>
+    <div class="grid g2">
+      <div class="field"><label for="org">Organisation <span class="req">required</span></label><input id="org" name="organisation" type="text" autocomplete="organization" required><small class="err" id="e-org"></small></div>
+      <div class="field"><label for="sector">Type of facility</label><select id="sector" name="sector"><option>Hospital</option><option>Aged care</option><option>Both</option></select></div>
+    </div>
+    <div class="grid g2">
+      <div class="field"><label for="sites">Number of facilities <span class="opt">optional</span></label><input id="sites" name="sites" type="number" min="1" inputmode="numeric"><small class="err" id="e-sites"></small></div>
+      <div class="field"><label for="equipment">Roughly how many items of equipment? <span class="opt">optional</span></label><input id="equipment" name="equipment" type="number" min="1" inputmode="numeric"><small class="err" id="e-equipment"></small></div>
+    </div>
+    <div class="field"><label for="message">Anything we should know? <span class="opt">optional</span></label><textarea id="message" name="message" maxlength="2000"></textarea></div>
+    <div class="callout callout-warn" id="privacy-note"><strong>Please do not enter patient, resident or other health information.</strong> We do not need it. We use your details to reply to you. See the <a href="privacy.html">website privacy notice</a>.</div>
+    <div class="row"><button class="btn btn-primary" type="submit" id="send">Send enquiry</button><span class="status-msg" id="form-status" role="status" aria-live="polite"></span></div>
+    <p class="fallback" id="fallback" hidden></p>
   </form>
-</div></section></main>
+  <aside class="stack">
+    <h2 style="font-size:1.35rem">What happens next</h2>
+    <ol class="steps compact-steps"><li><span class="step-n" aria-hidden="true">1</span><div><p>We read your enquiry and reply by email.</p></div></li><li><span class="step-n" aria-hidden="true">2</span><div><p>For a demo, we use your ward, wing or facility type so it looks like your day.</p></div></li><li><span class="step-n" aria-hidden="true">3</span><div><p>For several facilities, we plan the rollout site by site.</p></div></li></ol>
+    <p>Want a look first? <a href="demo.html">Try the interactive demo</a>.</p>
+  </aside>
+</div></section>
+</main>
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-grid">
@@ -61,11 +80,11 @@
         <a class="brand" href="index.html" aria-label="AssetTap home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="3.5" fill="#0F6B63"/><rect x="17" y="2" width="13" height="13" rx="3.5" fill="#2F78B7"/><rect x="2" y="17" width="13" height="13" rx="3.5" fill="#D99A00"/><rect x="17" y="17" width="13" height="13" rx="3.5" fill="#D2553B"/></svg>AssetTap</a>
         <p style="max-width:22rem;color:#B9CCC6">Equipment tracking for hospitals and aged-care facilities across Australia.</p>
       </div>
-      <div><h2>Product</h2><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="for-managers.html">For managers</a></li><li><a href="for-owners.html">For owners</a></li><li><a href="demo.html">Try the demo</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
-      <div><h2>Company</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html?type=demo">Book a demo</a></li><li><a href="contact.html?type=multisite">Multi-site enquiries</a></li></ul></div>
-      <div><h2>The app</h2><ul><li><a href="#" data-app="staff-signin" hidden>Staff sign in</a></li><li><a href="#" data-app="manager-signin" hidden>Manager sign in</a></li><li><a href="#" data-app="privacy" hidden>Privacy</a></li><li><a href="#" data-app="terms" hidden>Terms</a></li></ul></div>
+      <div><h2>Product</h2><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="demo.html">Try the demo</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="calculator.html">Cost calculator</a></li></ul></div>
+      <div><h2>Solutions</h2><ul><li><a href="solutions.html">Hospitals and aged care</a></li><li><a href="for-managers.html">For managers</a></li><li><a href="for-owners.html">For owners</a></li><li><a href="contact.html?type=multisite">Multi-site enquiries</a></li></ul></div>
+      <div><h2>Company</h2><ul><li><a href="about.html">About</a></li><li><a href="security.html">Security and privacy</a></li><li><a href="contact.html?type=demo">Book a demo</a></li><li><a href="privacy.html">Website privacy notice</a></li><li><a href="#" data-app="privacy" hidden>App privacy policy</a></li><li><a href="#" data-app="terms" hidden>Terms</a></li><li><a href="#" data-app="staff-signin" hidden>Staff sign in</a></li><li><a href="#" data-app="manager-signin" hidden>Manager sign in</a></li></ul></div>
     </div>
-    <div class="foot-base"><span>&copy; AssetTap. All rights reserved.</span><span>Made in Australia.</span></div>
+    <div class="foot-base"><span>&copy; AssetTap. All rights reserved.</span><span>Built for Australian hospitals and aged care.</span></div>
   </div>
 </footer>
 <script src="assets/config.js"></script>

@@ -9,20 +9,40 @@
   var HOURS = 8 * 60; // demo rule: due back 8 hours after collecting
 
   var SECTORS = {
-    hospital: { label: 'Hospital', place: 'Ward 4', items: [['Ward 4 phone', 'phone'], ['Emergency department phone', 'phone'], ['Radio 1', 'radio'], ['Radio 2', 'radio'], ['Utility room keys', 'keys'], ['Ward tablet', 'tablet']] },
-    aged: { label: 'Aged care', place: 'Wing B', items: [['Wing B phone', 'phone'], ['Wing A phone', 'phone'], ['Radio 1', 'radio'], ['Radio 2', 'radio'], ['Medication trolley keys', 'keys'], ['Wing tablet', 'tablet']] }
+    hospital: { label: 'Hospital', group: 'Riverside Health (fictional group)', sites: [
+      { key: 'a', name: 'Riverside Hospital', place: 'Ward 4', items: [['Ward 4 phone', 'phone'], ['Emergency department phone', 'phone'], ['Radio 1', 'radio'], ['Radio 2', 'radio'], ['Utility room keys', 'keys'], ['Ward tablet', 'tablet']] },
+      { key: 'b', name: 'Eastbank Hospital', place: 'Ward 2', items: [['Ward 2 phone', 'phone'], ['Radio 1', 'radio'], ['Treatment room keys', 'keys'], ['Ward 2 tablet', 'tablet']] }] },
+    aged: { label: 'Aged care', group: 'Willow Care (fictional group)', sites: [
+      { key: 'a', name: 'Willow Gardens', place: 'Wing B', items: [['Wing B phone', 'phone'], ['Wing A phone', 'phone'], ['Radio 1', 'radio'], ['Radio 2', 'radio'], ['Medication trolley keys', 'keys'], ['Wing tablet', 'tablet']] },
+      { key: 'b', name: 'Banksia Court', place: 'Wing 1', items: [['Wing 1 phone', 'phone'], ['Radio 1', 'radio'], ['Medication trolley keys', 'keys'], ['Wing 1 tablet', 'tablet']] }] }
   };
+  var GUIDE = [['collect', 'Collect an item as staff'], ['return', 'Return an item'], ['handover', 'Offer and accept a handover'], ['shift', 'Complete a shift handover'], ['overdue', 'Spot overdue equipment as a manager'], ['site', 'Switch facility']];
   var STAFF = [{ id: '1042', pin: '2468', name: 'Priya S.', active: true }, { id: '2093', pin: '1357', name: 'Tom R.', active: true }, { id: '3310', pin: '9024', name: 'Mei L.', active: true }];
 
   var st;
   function fresh(sector) {
-    var def = SECTORS[sector], now = 14 * 60 + 30;
-    var items = def.items.map(function (it, i) { return { id: i + 1, name: it[0], type: it[1], out: false, holder: null, at: null, due: null, offer: null }; });
-    items[0].out = true; items[0].holder = '1042'; items[0].at = 7 * 60 + 2; items[0].due = items[0].at + HOURS;
-    items[3].out = true; items[3].holder = '2093'; items[3].at = 6 * 60; items[3].due = 14 * 60;
-    var history = [[6 * 60, 'Collected', items[3].name, 'Tom R.'], [7 * 60 + 2, 'Collected', items[0].name, 'Priya S.']];
-    st = { sector: sector, role: (st && st.role) || 'staff', now: now, items: items, history: history, staff: STAFF.map(function (s) { return Object.assign({}, s); }), step: 'pick', pick: null, action: null, mode: 'equipment', shift: { step: 'out', out: null, inn: null }, msg: '', result: null, label: null, nextId: items.length + 1 };
+    var def = SECTORS[sector], now = 14 * 60 + 30, nid = 1, keepRole = st && st.role;
+    var sites = {};
+    def.sites.forEach(function (sd, si) {
+      var items = sd.items.map(function (it) { return { id: nid++, name: it[0], type: it[1], out: false, holder: null, at: null, due: null, offer: null }; });
+      var history = [];
+      if (si === 0) {
+        items[0].out = true; items[0].holder = '1042'; items[0].at = 7 * 60 + 2; items[0].due = items[0].at + HOURS;
+        items[3].out = true; items[3].holder = '2093'; items[3].at = 6 * 60; items[3].due = 14 * 60;
+        history = [[6 * 60, 'Collected', items[3].name, 'Tom R.'], [7 * 60 + 2, 'Collected', items[0].name, 'Priya S.']];
+      } else {
+        items[0].out = true; items[0].holder = '3310'; items[0].at = 13 * 60; items[0].due = 13 * 60 + 40;
+        items[2].out = true; items[2].holder = '2093'; items[2].at = 9 * 60 + 15; items[2].due = 9 * 60 + 15 + HOURS;
+        history = [[9 * 60 + 15, 'Collected', items[2].name, 'Tom R.'], [13 * 60, 'Collected', items[0].name, 'Mei L.']];
+      }
+      sites[sd.key] = { def: sd, items: items, history: history };
+    });
+    st = { sector: sector, site: 'a', sites: sites, role: keepRole || 'staff', now: now, items: sites.a.items, history: sites.a.history, staff: STAFF.map(function (s) { return Object.assign({}, s); }), step: 'pick', pick: null, action: null, mode: 'equipment', shift: { step: 'out', out: null, inn: null }, msg: '', result: null, label: null, nextId: nid, did: {} };
   }
+  function setSite(key) { st.site = key; st.items = st.sites[key].items; st.history = st.sites[key].history; st.step = 'pick'; st.pick = null; st.msg = ''; st.label = null; st.shift = { step: 'out', out: null, inn: null }; }
+  var curSite = function () { return st.sites[st.site].def; };
+  var did = function (k) { st.did[k] = true; };
+  function counts(site) { var c = { ok: 0, out: 0, late: 0 }; site.items.forEach(function (i) { if (!i.out) c.ok++; else if (st.now > i.due) c.late++; else c.out++; }); return c; }
   var name = function (id) { var s = st.staff.filter(function (x) { return x.id === id; })[0]; return s ? s.name : 'Unknown'; };
   var status = function (it) { if (!it.out) return ['ok', 'Available']; if (st.now > it.due) return ['late', 'Overdue ' + (st.now - it.due) + ' min']; if (it.offer) return ['warn', 'Offered to ' + name(it.offer)]; return ['out', 'With staff']; };
   var itemById = function (id) { return st.items.filter(function (i) { return i.id === id; })[0]; };
@@ -70,6 +90,7 @@
   // ---------- manager view
   function managerView() {
     var avail = 0, out = 0, late = 0;
+    var overview = '<div class="group"><div class="group-head"><strong>' + esc(SECTORS[st.sector].group) + '</strong><span class="mono">All facilities</span></div>' + Object.keys(st.sites).map(function (k) { var site = st.sites[k], c = counts(site); return '<button type="button" class="group-row" data-site="' + k + '"' + (k === st.site ? ' aria-current="true"' : '') + '><span><strong>' + esc(site.def.name) + '</strong><small>' + esc(site.def.place) + '</small></span><span class="mini-counts"><span>' + c.ok + ' available</span><span>' + c.out + ' with staff</span><span class="' + (c.late ? 'is-late' : '') + '">' + c.late + ' overdue</span></span></button>'; }).join('') + '</div>';
     st.items.forEach(function (i) { var s = status(i)[0]; if (s === 'ok') avail++; else if (s === 'late') late++; else out++; });
     var order = { late: 0, warn: 1, out: 2, ok: 3 };
     var rows = st.items.slice().sort(function (a, b) { return order[status(a)[0]] - order[status(b)[0]]; }).map(function (i) {
@@ -81,8 +102,9 @@
     }).join('') || '<li class="callout callout-ok">Nothing needs attention at handover.</li>';
     var hist = st.history.slice(-8).reverse().map(function (h) { return '<li><span class="mono">' + fmt(h[0]) + '</span><span>' + esc(h[1]) + ': ' + esc(h[2]) + ' (' + esc(h[3]) + ')</span></li>'; }).join('');
     var label = st.label ? (function () { var it = st.items.filter(function (i) { return i.id === st.label; })[0]; return it ? '<div class="stack" style="margin-top:12px"><div class="label-card">' + qr(it.id + it.name) + '<div><strong>' + esc(it.name) + '</strong><br><small class="mono">AT-' + String(it.id).padStart(4, '0') + '</small></div></div><small>Preview only. This pattern is not a scannable code.</small></div>' : ''; })() : '';
-    return '<div class="grid g3"><div class="stat"><b>' + avail + '</b><span>Available</span></div><div class="stat"><b>' + out + '</b><span>With staff</span></div><div class="stat"><b style="color:' + (late ? 'var(--late)' : 'inherit') + '">' + late + '</b><span>Overdue</span></div></div>' +
-      '<div class="grid" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;margin-top:20px" id="mgr-grid"><div class="stack"><h3>Live board</h3><div class="table-wrap"><table class="board"><thead><tr><th>Item</th><th>Status</th><th>Holder</th><th>Due back</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>' + label + '</div>' +
+    if (late) did('overdue');
+    return overview + '<div class="grid g3" style="margin-top:16px"><div class="stat"><b>' + avail + '</b><span>Available</span></div><div class="stat"><b>' + out + '</b><span>With staff</span></div><div class="stat"><b style="color:' + (late ? 'var(--late)' : 'inherit') + '">' + late + '</b><span>Overdue</span></div></div>' +
+      '<div class="grid" style="gap:24px;margin-top:20px" id="mgr-grid"><div class="stack"><h3>Live board · ' + esc(curSite().name) + ', ' + esc(curSite().place) + '</h3><div class="table-wrap"><table class="board"><thead><tr><th>Item</th><th>Status</th><th>Holder</th><th>Due back</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>' + label + '</div>' +
       '<div class="stack"><h3>Needs attention at handover</h3><ul class="ledger" style="gap:8px;list-style:none;padding:0;margin:0">' + attn + '</ul><h3 style="margin-top:12px">History</h3><ul class="ledger">' + hist + '</ul></div></div>' +
       '<div class="grid g2" style="margin-top:28px"><form class="card form" id="register"><h3>Register equipment</h3><div class="field"><label for="reg-name">Name</label><input id="reg-name" type="text" placeholder="e.g. Ward 4 radio 3"></div><div class="field"><label for="reg-type">Type</label><select id="reg-type"><option>phone</option><option>radio</option><option>keys</option><option>tablet</option></select></div><button class="btn btn-primary" type="submit">Register and preview QR label</button></form>' +
       '<div class="card stack"><h3>Staff access</h3>' + st.staff.map(function (s) { return '<label class="switch"><input type="checkbox" data-staff="' + s.id + '"' + (s.active ? ' checked' : '') + '> <span>' + esc(s.name) + ' <small class="mono">' + s.id + '</small></span></label>'; }).join('') + '<small>Turn access off and that person can no longer collect or return in this demo.</small></div></div>';
@@ -102,10 +124,13 @@
   // ---------- render
   function render() {
     $('#demo-clock').textContent = fmt(st.now);
-    $('#demo-banner-place').textContent = SECTORS[st.sector].label + ' · ' + SECTORS[st.sector].place;
+    $('#demo-banner-place').textContent = SECTORS[st.sector].label + ' · ' + curSite().name + ' · ' + curSite().place;
     root.querySelectorAll('[data-sector]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-sector') === st.sector ? 'true' : 'false'); });
     root.querySelectorAll('[data-role]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-role') === st.role ? 'true' : 'false'); });
+    var fs = $('#demo-sites'); fs.innerHTML = Object.keys(st.sites).map(function (k) { return '<button type="button" data-site="' + k + '" aria-pressed="' + (k === st.site) + '">' + esc(st.sites[k].def.name) + '</button>'; }).join('');
     $('#demo-view').innerHTML = st.role === 'staff' ? '<div class="tablet" style="max-width:460px;margin:0 auto"><div class="screen" style="min-height:420px">' + staffView() + '</div></div>' : managerView();
+    var done = GUIDE.filter(function (g) { return st.did[g[0]]; }).length;
+    $('#demo-guide').innerHTML = '<div class="guide-head"><strong>Things to try</strong><span class="mono">' + done + ' of ' + GUIDE.length + '</span></div><ul>' + GUIDE.map(function (g) { return '<li class="' + (st.did[g[0]] ? 'is-done' : '') + '"><span class="tick" aria-hidden="true"></span>' + esc(g[1]) + (st.did[g[0]] ? '<span class="sr-only"> (done)</span>' : '') + '</li>'; }).join('') + '</ul>' + (done === GUIDE.length ? '<p class="guide-done">That is the full workflow. <a href="contact.html?type=demo">Book a demo</a> to see it with your own wards.</p>' : '');
     var g = $('#mgr-grid'); if (g && window.matchMedia('(max-width:800px)').matches) g.style.gridTemplateColumns = 'minmax(0,1fr)';
     var fi = root.querySelector('#demo-view input, #demo-view select'); if (fi && st.role === 'staff' && (st.step === 'signin' || st.mode === 'shift')) fi.focus();
   }
@@ -120,7 +145,8 @@
     if (t.hasAttribute('data-back') || t.hasAttribute('data-done')) { if (st.mode === 'shift') st.shift = { step: 'out', out: null, inn: null }; st.step = 'pick'; st.pick = null; st.msg = ''; return render(); }
     if (t.hasAttribute('data-label')) { st.label = +t.getAttribute('data-label'); return render(); }
     if (t.id === 'demo-advance') { st.now += 30; return render(); }
-    if (t.id === 'demo-reset') { var r = st.role, s = st.sector; fresh(s); st.role = r; return render(); }
+    if (t.hasAttribute('data-site')) { if (t.getAttribute('data-site') !== st.site) did('site'); setSite(t.getAttribute('data-site')); return render(); }
+    if (t.id === 'demo-reset') { var r = st.role, s2 = st.sector; fresh(s2); st.role = r; return render(); }
   });
   root.addEventListener('change', function (e) {
     var id = e.target.getAttribute && e.target.getAttribute('data-staff');
@@ -134,12 +160,12 @@
       var who = au.who, item = itemById(st.pick), act = st.action;
       if (act === 'collect') {
         item.out = true; item.holder = who.id; item.at = st.now; item.due = st.now + HOURS; item.offer = null;
-        st.history.push([st.now, 'Collected', item.name, who.name]);
+        st.history.push([st.now, 'Collected', item.name, who.name]); did('collect');
         st.result = { title: 'Collected', item: item.name, rows: [['Collected by', who.name], ['Time', fmt(st.now)], ['Due back', fmt(item.due)]] };
       } else if (act === 'return') {
         var held = name(item.holder);
         item.out = false; item.holder = null; item.at = null; item.due = null; item.offer = null;
-        st.history.push([st.now, 'Returned', item.name, who.name + (held !== who.name ? ', held by ' + held : '')]);
+        st.history.push([st.now, 'Returned', item.name, who.name + (held !== who.name ? ', held by ' + held : '')]); did('return');
         st.result = { title: 'Returned', item: item.name, rows: [['Returned by', who.name], ['Time', fmt(st.now)], ['Status', 'Available again']] };
       } else if (act === 'offer') {
         if (who.id !== item.holder) { st.msg = 'Only the current holder can offer this item (' + name(item.holder) + ' has it now).'; return render(); }
@@ -150,7 +176,7 @@
         if (who.id !== item.offer) { st.msg = 'This handover was offered to ' + name(item.offer) + ', who needs to sign in to accept it.'; return render(); }
         var from = name(item.holder);
         item.holder = who.id; item.offer = null;
-        st.history.push([st.now, 'Handed over', item.name, from + ' to ' + who.name]);
+        st.history.push([st.now, 'Handed over', item.name, from + ' to ' + who.name]); did('handover');
         st.result = { title: 'Handover accepted', item: item.name, rows: [['Now held by', who.name], ['Previously held by', from], ['Time', fmt(st.now)], ['Due back', fmt(item.due)]] };
       }
       st.step = 'result'; return render();
@@ -168,9 +194,9 @@
     }
     if (e.target.id === 'shift-note') {
       var note = $('#note').value.trim();
-      st.history.push([st.now, 'Shift handover', SECTORS[st.sector].place, st.shift.out.name + ' to ' + st.shift.inn.name]);
-      st.result = { title: 'Shift handover recorded', item: SECTORS[st.sector].place, rows: [['Outgoing', st.shift.out.name], ['Incoming', st.shift.inn.name], ['Time', fmt(st.now)]].concat(note ? [['Note', note]] : []), note: 'No equipment was transferred. Items stay with their current holders until they are returned or handed over.' };
-      st.shift.step = 'done'; return render();
+      st.history.push([st.now, 'Shift handover', curSite().place, st.shift.out.name + ' to ' + st.shift.inn.name]);
+      st.result = { title: 'Shift handover recorded', item: curSite().place, rows: [['Outgoing', st.shift.out.name], ['Incoming', st.shift.inn.name], ['Time', fmt(st.now)]].concat(note ? [['Note', note]] : []), note: 'No equipment was transferred. Items stay with their current holders until they are returned or handed over.' };
+      did('shift'); st.shift.step = 'done'; return render();
     }
     if (e.target.id === 'register') {
       var nm = $('#reg-name').value.trim(); if (!nm) { $('#reg-name').focus(); return; }

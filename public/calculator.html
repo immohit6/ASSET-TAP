@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What does missing equipment cost? | AssetTap</title>
+<meta name="description" content="Estimate the annual cost of lost shared equipment and time spent searching for it, using your own numbers. An estimate of current cost, not a promise of savings.">
+<meta name="theme-color" content="#0F6B63">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AssetTap">
+<meta property="og:locale" content="en_AU">
+<meta property="og:title" content="What does missing equipment cost? | AssetTap">
+<meta property="og:description" content="Estimate the annual cost of lost shared equipment and time spent searching for it, using your own numbers. An estimate of current cost, not a promise of savings.">
+<link rel="preload" href="assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/schibsted-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.className+=' js'</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="AssetTap home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="3.5" fill="#0F6B63"/><rect x="17" y="2" width="13" height="13" rx="3.5" fill="#2F78B7"/><rect x="2" y="17" width="13" height="13" rx="3.5" fill="#D99A00"/><rect x="17" y="17" width="13" height="13" rx="3.5" fill="#D2553B"/></svg>
+      AssetTap
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="how-it-works.html">Product</a>
+      <a href="solutions.html">Solutions</a>
+      <a href="pricing.html" aria-current="page">Pricing</a>
+      <a href="security.html">Security</a>
+      <a href="demo.html">Demo</a>
+      <a href="#" data-app="signin" hidden>Sign in</a>
+      <a class="btn btn-primary btn-sm" href="contact.html?type=demo">Book a demo</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero"><div class="wrap"><div class="stack"><p class="eyebrow">Cost calculator</p><h1>What does missing equipment cost you each year?</h1><p class="lede">Enter your own numbers. The calculator estimates what lost devices and time spent searching cost you today. It does not predict what AssetTap would save.</p></div></div></section>
+<section class="section"><div class="wrap calc">
+  <form id="calc" class="card form" novalidate aria-describedby="calc-note">
+    <div class="row between"><h2 style="font-size:1.4rem">Your numbers</h2><button class="btn btn-line btn-sm" type="button" id="calc-reset">Reset to examples</button></div>
+    <p id="calc-note" class="divider-note">The starting values are examples only. Replace them with your own.</p>
+    <div class="grid g2">
+      <div class="field"><label for="c-devices">Shared devices (phones, radios, keys, tablets)</label><input id="c-devices" name="devices" type="number" min="0" inputmode="numeric" value="120"><small class="err" id="e-devices" role="alert"></small></div>
+      <div class="field"><label for="c-cost">Average replacement cost per device (AUD)</label><input id="c-cost" name="cost" type="number" min="0" inputmode="decimal" value="450"><small class="err" id="e-cost" role="alert"></small></div>
+      <div class="field"><label for="c-lost">Devices lost or replaced each year</label><input id="c-lost" name="lost" type="number" min="0" inputmode="numeric" value="10"><small class="err" id="e-lost" role="alert"></small></div>
+      <div class="field"><label for="c-sites">Number of facilities</label><input id="c-sites" name="sites" type="number" min="1" inputmode="numeric" value="2"><small class="err" id="e-sites" role="alert"></small></div>
+      <div class="field"><label for="c-mins">Minutes spent searching for equipment, per facility, per day</label><input id="c-mins" name="mins" type="number" min="0" inputmode="numeric" value="30"><small class="err" id="e-mins" role="alert"></small></div>
+      <div class="field"><label for="c-rate">Estimated hourly staff cost (AUD)</label><input id="c-rate" name="rate" type="number" min="0" inputmode="decimal" value="55"><small class="err" id="e-rate" role="alert"></small></div>
+    </div>
+    <details class="assume"><summary>Assumptions you can change</summary>
+      <div class="field"><label for="c-days">Days per year the facility operates</label><input id="c-days" name="days" type="number" min="1" max="366" inputmode="numeric" value="365"><small class="err" id="e-days" role="alert"></small></div>
+    </details>
+  </form>
+  <div class="stack-lg">
+    <div class="card out" aria-live="polite" id="calc-out"></div>
+    <div class="card card-tint stack" id="what-if">
+      <h3>What if you reduced these costs?</h3>
+      <p style="color:var(--ink)">Try your own assumption. This is a what-if, not a figure AssetTap promises or has measured.</p>
+      <div class="field"><label for="c-cut">Reduction you want to test (%)</label><input id="c-cut" type="number" min="0" max="100" inputmode="numeric" value="10"><small class="err" id="e-cut" role="alert"></small></div>
+      <div class="kv"><span>Potential annual difference at that reduction</span><strong class="mono" id="calc-save">—</strong></div>
+    </div>
+    <div class="stack"><a class="btn btn-primary" id="calc-cta" href="contact.html?type=demo">Talk to us about your numbers</a><a class="btn btn-line" href="pricing.html">See pricing</a></div>
+  </div>
+</div></section>
+<section class="section band-white"><div class="wrap prose"><h2>How this is calculated</h2>
+  <ul class="check"><li><strong>Lost devices</strong> = devices lost each year × average replacement cost.</li><li><strong>Time spent searching</strong> = minutes per day ÷ 60 × days per year × hourly staff cost × number of facilities.</li><li><strong>Estimated annual cost</strong> = lost devices + time spent searching.</li><li>The what-if applies the percentage you choose to that total. AssetTap has not measured or guaranteed any reduction.</li><li>It does not include the cost of AssetTap, the cost of disruption, or any clinical or safety impact. Nothing you enter leaves your browser.</li></ul>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="stack">
+        <a class="brand" href="index.html" aria-label="AssetTap home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="3.5" fill="#0F6B63"/><rect x="17" y="2" width="13" height="13" rx="3.5" fill="#2F78B7"/><rect x="2" y="17" width="13" height="13" rx="3.5" fill="#D99A00"/><rect x="17" y="17" width="13" height="13" rx="3.5" fill="#D2553B"/></svg>AssetTap</a>
+        <p style="max-width:22rem;color:#B9CCC6">Equipment tracking for hospitals and aged-care facilities across Australia.</p>
+      </div>
+      <div><h2>Product</h2><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="demo.html">Try the demo</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="calculator.html">Cost calculator</a></li></ul></div>
+      <div><h2>Solutions</h2><ul><li><a href="solutions.html">Hospitals and aged care</a></li><li><a href="for-managers.html">For managers</a></li><li><a href="for-owners.html">For owners</a></li><li><a href="contact.html?type=multisite">Multi-site enquiries</a></li></ul></div>
+      <div><h2>Company</h2><ul><li><a href="about.html">About</a></li><li><a href="security.html">Security and privacy</a></li><li><a href="contact.html?type=demo">Book a demo</a></li><li><a href="privacy.html">Website privacy notice</a></li><li><a href="#" data-app="privacy" hidden>App privacy policy</a></li><li><a href="#" data-app="terms" hidden>Terms</a></li><li><a href="#" data-app="staff-signin" hidden>Staff sign in</a></li><li><a href="#" data-app="manager-signin" hidden>Manager sign in</a></li></ul></div>
+    </div>
+    <div class="foot-base"><span>&copy; AssetTap. All rights reserved.</span><span>Built for Australian hospitals and aged care.</span></div>
+  </div>
+</footer>
+<script src="assets/config.js"></script>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/calculator.js" defer></script>
+</body>
+</html>

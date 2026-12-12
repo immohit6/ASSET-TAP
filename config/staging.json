@@ -1,0 +1,14 @@
+{
+  "_note": "Preview and staging builds only. The publishable key is designed to be public and can only read the public_plan_catalogue view. Never put a service_role or secret key in this file.",
+  "env": "staging",
+  "siteUrl": "",
+  "indexable": false,
+  "catalogueUrl": "https://nzpdleornpwpovtthebb.supabase.co",
+  "cataloguePublicKey": "sb_publishable_g2A9Vug_KF3dlHuNv2GMlQ_mqTH-2rH",
+  "staffSignInUrl": "",
+  "managerSignInUrl": "",
+  "subscribeUrl": "",
+  "privacyUrl": "",
+  "termsUrl": "",
+  "contactEmail": ""
+}

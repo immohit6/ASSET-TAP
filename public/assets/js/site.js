@@ -12,32 +12,53 @@
     });
   }
 
+
+  // ---- scrollable tables must be reachable by keyboard (WCAG 2.1.1). Also covers tables drawn later by scripts.
+  var fixScroll = function () {
+    $$('.table-wrap:not([data-kb])').forEach(function (w) {
+      w.setAttribute('data-kb', '1');
+      if (w.scrollWidth > w.clientWidth + 1 || true) { w.setAttribute('tabindex', '0'); w.setAttribute('role', 'region'); if (!w.getAttribute('aria-label')) w.setAttribute('aria-label', 'Equipment table, scrolls sideways on small screens'); }
+    });
+  };
+  fixScroll();
+  if (window.MutationObserver) new MutationObserver(function () { fixScroll(); }).observe(document.body, { childList: true, subtree: true });
+
   // ---- links into the existing app (hidden until configured)
   var cfg = window.ASSETTAP_CONFIG || {};
   var map = { 'staff-signin': 'staffSignInUrl', 'manager-signin': 'managerSignInUrl', 'subscribe': 'subscribeUrl', 'privacy': 'privacyUrl', 'terms': 'termsUrl' };
   $$('[data-app]').forEach(function (a) {
-    var url = cfg[map[a.getAttribute('data-app')]];
+    var key = a.getAttribute('data-app');
+    var url = key === 'signin' ? (cfg.managerSignInUrl || cfg.staffSignInUrl) : cfg[map[key]];
     if (url) { a.href = url; a.hidden = false; }
   });
 
-  // ---- hero board: gentle cycle between a few example states
-  var mini = $('#mini-board');
-  if (mini) {
+  // ---- hero board: a realistic live board that moves through the 3:00 pm handover
+  var hb = $('#hero-board');
+  if (hb) {
+    var esc = function (v) { return String(v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+    var P = { ok: 'Available', out: 'With staff', late: 'Overdue' };
+    // [item, state, label, holder, due]
     var frames = [
-      [['Ward phone', 'out', 'With staff', 'Due 3:00 pm'], ['Radio 2', 'ok', 'Available', 'In the charging dock'], ['Treatment room keys', 'ok', 'Available', 'On the key board'], ['Shared tablet', 'out', 'With staff', 'Due 3:00 pm']],
-      [['Ward phone', 'late', 'Overdue', 'Due 3:00 pm'], ['Radio 2', 'out', 'With staff', 'Due 3:00 pm'], ['Treatment room keys', 'ok', 'Available', 'On the key board'], ['Shared tablet', 'out', 'With staff', 'Due 3:00 pm']],
-      [['Ward phone', 'ok', 'Available', 'Returned 3:12 pm'], ['Radio 2', 'out', 'With staff', 'Due 3:00 pm'], ['Treatment room keys', 'out', 'With staff', 'Due 3:00 pm'], ['Shared tablet', 'ok', 'Available', 'Returned 2:48 pm']]
+      { feed: '2:48 pm · Shared tablet returned by Tom R.', rows: [['Ward 4 phone', 'out', 'With staff', 'Priya S.', '3:00 pm'], ['Radio 2', 'ok', 'Available', '—', '—'], ['Treatment room keys', 'out', 'With staff', 'Mei L.', '5:00 pm'], ['Shared tablet', 'ok', 'Available', '—', '—']] },
+      { feed: '3:05 pm · Ward 4 phone is 5 minutes overdue', rows: [['Ward 4 phone', 'late', 'Overdue 5 min', 'Priya S.', '3:00 pm'], ['Radio 2', 'out', 'With staff', 'Tom R.', '3:30 pm'], ['Treatment room keys', 'out', 'With staff', 'Mei L.', '5:00 pm'], ['Shared tablet', 'ok', 'Available', '—', '—']] },
+      { feed: '3:12 pm · Ward 4 phone returned by Priya S.', rows: [['Ward 4 phone', 'ok', 'Available', '—', '—'], ['Radio 2', 'out', 'With staff', 'Tom R.', '3:30 pm'], ['Treatment room keys', 'out', 'With staff', 'Mei L.', '5:00 pm'], ['Shared tablet', 'ok', 'Available', '—', '—']] }
     ];
-    var fi = 0;
-    var drawMini = function () {
-      $('.mini-grid', mini).innerHTML = frames[fi].map(function (t) {
-        return '<div class="mini-tile"><div class="nm">' + t[0] + '</div><span class="pill pill-' + t[1] + '">' + t[2] + '</span><div class="meta">' + t[3] + '</div></div>';
-      }).join('');
+    var fi = 0, timer = null;
+    var drawHero = function (animate) {
+      var f = frames[fi], c = { ok: 0, out: 0, late: 0 };
+      f.rows.forEach(function (r) { c[r[1]]++; });
+      $('#hb-stats').innerHTML = '<div><b>' + c.ok + '</b><span>Available</span></div><div><b>' + c.out + '</b><span>With staff</span></div><div class="' + (c.late ? 'is-late' : '') + '"><b>' + c.late + '</b><span>Overdue</span></div>';
+      $('#hb-rows').innerHTML = f.rows.map(function (r) { return '<tr><th scope="row">' + esc(r[0]) + '</th><td><span class="pill pill-' + r[1] + '">' + esc(r[2]) + '</span></td><td>' + esc(r[3]) + '</td><td class="mono">' + esc(r[4]) + '</td></tr>'; }).join('');
+      var feed = $('#hb-feed'); feed.textContent = f.feed;
+      if (animate) { feed.classList.remove('flash'); void feed.offsetWidth; feed.classList.add('flash'); }
     };
-    drawMini();
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setInterval(function () { fi = (fi + 1) % frames.length; drawMini(); }, 3200);
-    }
+    drawHero(false);
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var start = function () { if (!reduce && !timer) timer = setInterval(function () { fi = (fi + 1) % frames.length; drawHero(true); }, 3600); };
+    var stop = function () { clearInterval(timer); timer = null; };
+    start();
+    hb.addEventListener('mouseenter', stop); hb.addEventListener('mouseleave', start);
+    hb.addEventListener('focusin', stop); hb.addEventListener('focusout', start);
   }
 
   // ---- one phone through a shift
@@ -72,14 +93,15 @@
       $('#tablet-screen').innerHTML = tablet(n, S.i);
       $('#board-screen').innerHTML = board(n, S.i);
       $('#story-title').textContent = m.time + '. ' + m.title;
+      $('#story-range').setAttribute('aria-valuetext', m.time + ', ' + m.short);
       $('#story-text').textContent = m.text();
       $('#story-range').value = S.i;
       $('#story-range').setAttribute('aria-valuetext', m.time + ', ' + m.short);
-      $$('.scrub-stops button', story).forEach(function (b, k) { b.setAttribute('aria-pressed', k === S.i ? 'true' : 'false'); });
+      $$('.timeline button', story).forEach(function (b, k) { b.setAttribute('aria-pressed', k === S.i ? 'true' : 'false'); });
       $$('.seg button', story).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-sector') === S.sector ? 'true' : 'false'); });
     };
     $('#story-range').addEventListener('input', function (e) { S.i = +e.target.value; draw(); });
-    $$('.scrub-stops button', story).forEach(function (b, k) { b.addEventListener('click', function () { S.i = k; draw(); }); });
+    $$('.timeline button', story).forEach(function (b, k) { b.addEventListener('click', function () { S.i = k; draw(); }); });
     $$('.seg button', story).forEach(function (b) { b.addEventListener('click', function () { S.sector = b.getAttribute('data-sector'); draw(); }); });
     draw();
   }

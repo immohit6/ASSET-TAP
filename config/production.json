@@ -1,0 +1,14 @@
+{
+  "_note": "Production build. Anything left empty stays hidden or falls back safely: no catalogue means the pricing page runs in enquiry mode. Fill these in, or override with ASSETTAP_* environment variables at build time. Never put a service_role or secret key in this file.",
+  "env": "production",
+  "siteUrl": "",
+  "indexable": true,
+  "catalogueUrl": "",
+  "cataloguePublicKey": "",
+  "staffSignInUrl": "",
+  "managerSignInUrl": "",
+  "subscribeUrl": "",
+  "privacyUrl": "",
+  "termsUrl": "",
+  "contactEmail": ""
+}

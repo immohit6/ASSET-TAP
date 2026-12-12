@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Security and privacy | AssetTap</title>
+<meta name="description" content="How AssetTap protects equipment records: Sydney-hosted database, organisation and facility separation, row-level security, hashed staff PINs and audit history.">
+<meta name="theme-color" content="#0F6B63">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AssetTap">
+<meta property="og:locale" content="en_AU">
+<meta property="og:title" content="Security and privacy | AssetTap">
+<meta property="og:description" content="How AssetTap protects equipment records: Sydney-hosted database, organisation and facility separation, row-level security, hashed staff PINs and audit history.">
+<link rel="preload" href="assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/schibsted-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.className+=' js'</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="AssetTap home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="3.5" fill="#0F6B63"/><rect x="17" y="2" width="13" height="13" rx="3.5" fill="#2F78B7"/><rect x="2" y="17" width="13" height="13" rx="3.5" fill="#D99A00"/><rect x="17" y="17" width="13" height="13" rx="3.5" fill="#D2553B"/></svg>
+      AssetTap
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="how-it-works.html">Product</a>
+      <a href="solutions.html">Solutions</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="security.html" aria-current="page">Security</a>
+      <a href="demo.html">Demo</a>
+      <a href="#" data-app="signin" hidden>Sign in</a>
+      <a class="btn btn-primary btn-sm" href="contact.html?type=demo">Book a demo</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero"><div class="wrap"><div class="stack"><p class="eyebrow">Security and privacy</p><h1>Equipment records, kept separate and accountable</h1><p class="lede">AssetTap records who collected and returned shared equipment. It does not record patient or resident information. This page describes how the records it does keep are protected.</p></div></div></section>
+
+<section class="section"><div class="wrap stack-lg">
+  <div class="grid g2 split">
+    <div class="stack" id="what-we-hold"><h2>What AssetTap holds</h2><p>AssetTap holds your equipment register, the staff names and Employee IDs you add, and a history of collections and returns with their times. It is not a clinical record. Notes on equipment and handovers are free text, so please keep patient and resident details out of them. Our website forms ask visitors not to enter that information either.</p></div>
+    <div class="stack" id="hosting"><h2>Where the data is hosted</h2><p>AssetTap’s primary database is hosted in Sydney, Australia (AWS ap-southeast-2) through Supabase.</p></div>
+  </div>
+</div></section>
+
+<section class="section band-white"><div class="wrap stack-lg">
+  <h2>How access and separation work</h2>
+  <dl class="facts">
+    <div><dt>Organisation and facility separation</dt><dd>Every equipment, staff and history record belongs to an organisation and a facility. Row-level security is switched on for every table in the AssetTap database, so access is restricted at the database, not just in the screens.</dd></div>
+    <div><dt>Role-based access</dt><dd>Managers and owners sign in to the AssetTap portal with their own accounts. Owners oversee the organisation. Managers run their facilities. Frontline staff do not need a portal account.</dd></div>
+    <div><dt>Staff sign-in</dt><dd>Staff collect and return with an Employee ID and PIN. PINs are stored as hashes rather than in readable form, and sign-in attempts are recorded so repeated failures can be detected.</dd></div>
+    <div><dt>Audit history</dt><dd>Each collection and return is recorded with the time, the equipment, the staff member and the shared tablet used. Administrative actions are written to an audit log with who did them and when.</dd></div>
+  </dl>
+</div></section>
+
+<section class="section"><div class="wrap grid g2 split">
+  <div class="stack" id="privacy"><h2>Privacy practices</h2><p>This website uses no advertising or analytics scripts. Enquiries you send through our forms are used to reply to you. Read the <a href="privacy.html">website privacy notice</a> for what the forms collect.</p><p>The AssetTap application has its own privacy policy for customer accounts and staff records.</p></div>
+  <div class="stack" id="procurement"><h2>Questions from procurement or IT</h2><p>If your organisation needs detail on backups and recovery, data retention, certifications, penetration testing or subprocessors, send us your questionnaire and we will answer it directly rather than point you to a general statement.</p><div class="row"><a class="btn btn-primary" href="contact.html?type=question">Send a security question</a></div></div>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="stack">
+        <a class="brand" href="index.html" aria-label="AssetTap home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="3.5" fill="#0F6B63"/><rect x="17" y="2" width="13" height="13" rx="3.5" fill="#2F78B7"/><rect x="2" y="17" width="13" height="13" rx="3.5" fill="#D99A00"/><rect x="17" y="17" width="13" height="13" rx="3.5" fill="#D2553B"/></svg>AssetTap</a>
+        <p style="max-width:22rem;color:#B9CCC6">Equipment tracking for hospitals and aged-care facilities across Australia.</p>
+      </div>
+      <div><h2>Product</h2><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="demo.html">Try the demo</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="calculator.html">Cost calculator</a></li></ul></div>
+      <div><h2>Solutions</h2><ul><li><a href="solutions.html">Hospitals and aged care</a></li><li><a href="for-managers.html">For managers</a></li><li><a href="for-owners.html">For owners</a></li><li><a href="contact.html?type=multisite">Multi-site enquiries</a></li></ul></div>
+      <div><h2>Company</h2><ul><li><a href="about.html">About</a></li><li><a href="security.html">Security and privacy</a></li><li><a href="contact.html?type=demo">Book a demo</a></li><li><a href="privacy.html">Website privacy notice</a></li><li><a href="#" data-app="privacy" hidden>App privacy policy</a></li><li><a href="#" data-app="terms" hidden>Terms</a></li><li><a href="#" data-app="staff-signin" hidden>Staff sign in</a></li><li><a href="#" data-app="manager-signin" hidden>Manager sign in</a></li></ul></div>
+    </div>
+    <div class="foot-base"><span>&copy; AssetTap. All rights reserved.</span><span>Built for Australian hospitals and aged care.</span></div>
+  </div>
+</footer>
+<script src="assets/config.js"></script>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

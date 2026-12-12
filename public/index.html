@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AssetTap | Equipment tracking for hospitals and aged care</title>
-<meta name="description" content="AssetTap tracks shared phones, radios, keys and tablets in hospitals and aged-care facilities. Staff collect and return in seconds. Managers see who has what, live.">
+<title>AssetTap | Know who has every piece of shared equipment</title>
+<meta name="description" content="Track shared phones, radios, keys and tablets across every shift, ward and facility. Staff collect and return with a scan and a PIN. Managers see who has what, live.">
 <meta name="theme-color" content="#0F6B63">
-<link rel="canonical" href="https://www.YOUR-DOMAIN.com.au/">
+<meta name="robots" content="noindex">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AssetTap">
 <meta property="og:locale" content="en_AU">
-<meta property="og:title" content="AssetTap | Equipment tracking for hospitals and aged care">
-<meta property="og:description" content="AssetTap tracks shared phones, radios, keys and tablets in hospitals and aged-care facilities. Staff collect and return in seconds. Managers see who has what, live.">
-<meta property="og:url" content="https://www.YOUR-DOMAIN.com.au/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta property="og:title" content="AssetTap | Know who has every piece of shared equipment">
+<meta property="og:description" content="Track shared phones, radios, keys and tablets across every shift, ward and facility. Staff collect and return with a scan and a PIN. Managers see who has what, live.">
+<link rel="preload" href="assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/schibsted-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 <script>document.documentElement.className+=' js'</script>
 </head>
@@ -30,13 +30,12 @@
     </a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="nav" id="site-nav" aria-label="Main">
-      <a href="how-it-works.html">How it works</a>
-      <a href="for-managers.html">For managers</a>
-      <a href="for-owners.html">For owners</a>
-      <a href="demo.html">Demo</a>
+      <a href="how-it-works.html">Product</a>
+      <a href="solutions.html">Solutions</a>
       <a href="pricing.html">Pricing</a>
-      <a href="about.html">About</a>
-      <a href="#" data-app="manager-signin" hidden>Manager sign in</a>
+      <a href="security.html">Security</a>
+      <a href="demo.html">Demo</a>
+      <a href="#" data-app="signin" hidden>Sign in</a>
       <a class="btn btn-primary btn-sm" href="contact.html?type=demo">Book a demo</a>
     </nav>
   </div>
@@ -44,31 +43,41 @@
 <main id="main">
 
 <section class="hero"><div class="wrap">
-  <div class="stack-lg">
-    <h1>Know who has the phone before the shift ends.</h1>
-    <p class="lede">AssetTap tracks the shared phones, radios, keys and tablets your hospital or aged-care facility relies on. Staff collect and return in seconds. Managers see who has what, live.</p>
-    <div class="row"><a class="btn btn-primary" href="demo.html">Try the demo</a><a class="btn btn-line" href="contact.html?type=demo">Book a demo</a></div>
+  <div class="stack-lg hero-copy">
+    <p class="eyebrow">Equipment tracking for hospitals and aged care</p>
+    <h1>Know who has every piece of shared equipment.</h1>
+    <p class="lede">Track shared phones, radios, keys and tablets across every shift, ward and facility. Give staff a simple way to collect and return equipment, and managers real-time visibility.</p>
+    <div class="row"><a class="btn btn-primary" href="demo.html">Try the interactive demo</a><a class="btn btn-line" href="contact.html?type=demo">Book a demo</a></div>
+    <ul class="hero-facts" aria-label="Key points">
+      <li><strong>Simple for staff.</strong> Scan, sign in with Employee ID and PIN, and collect or return.</li>
+      <li><strong>Always a name and a time.</strong> Every item shows who has it and when it is due back.</li>
+    </ul>
   </div>
-  <div class="mini" id="mini-board" role="img" aria-label="Illustration of a live equipment board showing a phone, a radio, keys and a tablet with their status">
-    <div class="mini-head"><span>Live board · fictional example</span><span>Ward 4</span></div>
-    <div class="mini-grid"></div>
-    <div class="mini-foot">Available, with staff or overdue, always with a name and a time.</div>
-  </div>
+  <figure class="window" id="hero-board" aria-label="Illustration of the AssetTap live board. Fictional example data.">
+    <div class="window-bar"><span class="window-title">Live board <span class="window-sub">Ward 4 · Riverside Hospital</span></span><span class="tag">Fictional example</span></div>
+    <div class="window-stats" id="hb-stats"></div>
+    <div class="table-wrap"><table class="board board-lg"><caption class="sr-only">Equipment on Ward 4 with status, holder and due time</caption><thead><tr><th scope="col">Item</th><th scope="col">Status</th><th scope="col">Held by</th><th scope="col">Due back</th></tr></thead><tbody id="hb-rows"></tbody></table></div>
+    <div class="window-feed" aria-live="off"><span class="feed-label">Latest</span><span id="hb-feed"></span></div>
+  </figure>
 </div></section>
 
 <section class="section band-white" id="story"><div class="wrap stack-lg">
-  <div class="stack"><h2>One phone through one shift</h2><p class="lede">Follow a single shared phone from the morning collection to the afternoon return. Drag the slider, or pick a moment.</p></div>
-  <div class="row" style="justify-content:space-between;gap:20px">
+  <div class="stack"><p class="eyebrow">One phone, one shift</p><h2>Follow a single ward phone from 7:00 am to 3:12 pm</h2><p class="lede">Choose a moment to see what the staff member sees on the shared tablet, and what the manager sees on the live board.</p></div>
+  <div class="row between">
     <div class="seg" role="group" aria-label="Facility type"><button type="button" data-sector="hospital" aria-pressed="true">Hospital</button><button type="button" data-sector="aged" aria-pressed="false">Aged care</button></div>
     <span class="tag">Fictional example</span>
   </div>
   <div class="story">
     <div class="scrub stack-lg">
-      <div class="stack"><h3 id="story-title">7:00 am. Collected at the start of shift</h3><p id="story-text" style="color:var(--muted)"></p></div>
+      <ol class="timeline" aria-label="Moments in the shift">
+        <li><button type="button" aria-pressed="true" data-i="0"><span class="mono">7:00 am</span><strong>Collected</strong><small>A staff member scans the label, signs in and collects the phone.</small></button></li>
+        <li><button type="button" aria-pressed="false" data-i="1"><span class="mono">3:05 pm</span><strong>Overdue</strong><small>The manager sees who has it before handover.</small></button></li>
+        <li><button type="button" aria-pressed="false" data-i="2"><span class="mono">3:12 pm</span><strong>Returned</strong><small>It is returned on the shared tablet and is available again.</small></button></li>
+      </ol>
+      <div class="stack"><h3 id="story-title"></h3><p id="story-text" style="color:var(--muted)"></p></div>
       <div class="scrub">
-        <label for="story-range" class="divider-note">Move through the shift</label>
+        <label for="story-range" class="divider-note">Or drag through the shift</label>
         <input id="story-range" type="range" min="0" max="2" step="1" value="0">
-        <div class="scrub-stops"><button type="button" aria-pressed="true"><span class="mono">7:00 am</span>Collected</button><button type="button" aria-pressed="false"><span class="mono">3:05 pm</span>Overdue</button><button type="button" aria-pressed="false"><span class="mono">3:12 pm</span>Returned</button></div>
       </div>
     </div>
     <div class="devices">
@@ -76,47 +85,38 @@
       <div><div class="device-label">Manager, on the live board</div><div class="laptop" id="board-screen"></div></div>
     </div>
   </div>
+  <div><a class="btn btn-line" href="demo.html">Try it yourself in the demo</a></div>
 </div></section>
 
 <section class="section"><div class="wrap stack-lg">
-  <h2>Written for hospitals and aged care alike</h2>
-  <div class="grid g2">
-    <article class="card"><h3>Hospitals</h3><p>Ward phones, emergency department radios, treatment room keys and shared tablets move between wards, teams and shifts all day. AssetTap shows where each one is and who last had it.</p></article>
-    <article class="card"><h3>Aged care</h3><p>Wing phones, radios, medication trolley keys and tablets pass from one shift to the next, often all at the same moment across the home. AssetTap makes every handover visible.</p></article>
-  </div>
+  <div class="stack"><p class="eyebrow">How it works</p><h2>Four steps, the same on every shift</h2></div>
+  <ol class="steps">
+    <li><span class="step-n" aria-hidden="true">1</span><div><h3>Scan or choose</h3><p>Scan the equipment’s QR label, or pick the item on the facility’s shared tablet.</p></div></li>
+    <li><span class="step-n" aria-hidden="true">2</span><div><h3>Sign in</h3><p>Enter your Employee ID and PIN. No separate account to remember.</p></div></li>
+    <li><span class="step-n" aria-hidden="true">3</span><div><h3>Collect or return</h3><p>AssetTap confirms the action and shows when the item is due back.</p></div></li>
+    <li><span class="step-n" aria-hidden="true">4</span><div><h3>Managers see it</h3><p>The live board shows who has each item, what is overdue and what needs attention at handover.</p></div></li>
+  </ol>
+  <div class="row"><a class="btn btn-line" href="how-it-works.html">See the walkthroughs</a></div>
 </div></section>
 
-<section class="section band-white"><div class="wrap stack-lg">
-  <h2>How staff use it</h2>
-  <div class="grid g4">
-    <div class="card"><div class="icon-tile t-teal" aria-hidden="true">1</div><h3>Scan or choose</h3><p>Scan the equipment QR label, or pick the item on the facility’s shared tablet.</p></div>
-    <div class="card"><div class="icon-tile t-sky" aria-hidden="true">2</div><h3>Sign in</h3><p>Enter your Employee ID and PIN.</p></div>
-    <div class="card"><div class="icon-tile t-amber" aria-hidden="true">3</div><h3>Collect or return</h3><p>AssetTap confirms and shows when the item is due back.</p></div>
-    <div class="card"><div class="icon-tile t-coral" aria-hidden="true">4</div><h3>Managers see it</h3><p>The live board shows who has each item, and what is overdue.</p></div>
-  </div>
-  <div><a class="btn btn-line" href="how-it-works.html">See the walkthroughs</a></div>
+<section class="section band-white"><div class="wrap grid g2 split">
+  <div class="stack"><p class="eyebrow">Hospitals</p><h2>Ward phones, radios and keys that move all day</h2><p>Shared equipment moves between wards, teams and shifts. AssetTap shows where each item is and who last had it, so the afternoon handover is never a search.</p></div>
+  <div class="stack"><p class="eyebrow">Aged care</p><h2>Wing phones and trolley keys that change hands every shift</h2><p>Wing phones, radios, medication trolley keys and tablets pass from one shift to the next across the home. AssetTap makes each handover visible.</p></div>
+</div>
+<div class="wrap" style="margin-top:32px"><p class="inline-list"><strong>Equipment AssetTap tracks:</strong> shared phones · radios · keys · tablets</p></div></section>
+
+<section class="section"><div class="wrap grid g2 split">
+  <div class="stack"><p class="eyebrow">Security and privacy</p><h2>Built to hold up in procurement</h2><p>AssetTap tracks equipment, not patients or residents. Records are scoped to your organisation and facility, and manager actions are written to an audit log.</p><div class="row"><a class="btn btn-line" href="security.html">Read how it is protected</a></div></div>
+  <div class="stack"><p class="eyebrow">What lost equipment costs</p><h2>Put a figure on it with your own numbers</h2><p>Enter your devices, replacement costs and search time to see an estimate of what missing equipment costs each year. An estimate from your inputs, not a promise of savings.</p><div class="row"><a class="btn btn-line" href="calculator.html">Open the cost calculator</a></div></div>
 </div></section>
 
-<section class="section"><div class="wrap stack-lg">
-  <h2>The equipment that changes hands every shift</h2>
-  <div class="grid g4">
-    <div class="card"><h3>Phones</h3><p>Ward, wing and on-call phones.</p></div>
-    <div class="card"><h3>Radios</h3><p>Shared radios and their chargers.</p></div>
-    <div class="card"><h3>Keys</h3><p>Treatment room, utility and trolley keys.</p></div>
-    <div class="card"><h3>Tablets</h3><p>Shared tablets used on the floor.</p></div>
-  </div>
+<section class="section band-white"><div class="wrap grid g2 split">
+  <div class="stack"><p class="eyebrow">Pricing</p><h2>Plans that follow your equipment</h2><p>Plans are based on how much equipment you track and how many facilities you run. Tell us your numbers and we recommend the right fit.</p><div class="row"><a class="btn btn-primary" href="pricing.html">See pricing</a><a class="btn btn-line" href="contact.html?type=multisite">Multi-site enquiry</a></div></div>
+  <div class="stack"><p class="eyebrow">Groups</p><h2>Rolling out across several facilities</h2><p>We plan rollouts with groups site by site, and owners can review activity and manage team access across their facilities.</p><div class="row"><a class="btn btn-line" href="for-owners.html">For owners</a></div></div>
 </div></section>
 
-<section class="section band-white"><div class="wrap stack-lg" style="align-items:flex-start">
-  <div class="stack" style="max-width:44rem"><h2>Managers see the handover before it happens</h2><p class="lede">The live board shows what is available, who has each item and what is overdue. The app keeps a history of every collection and return.</p></div>
-  <div class="row"><a class="btn btn-primary" href="for-managers.html">For managers</a><a class="btn btn-line" href="for-owners.html">For owners</a></div>
-</div></section>
-
-<section class="section"><div class="wrap grid g2" style="align-items:center">
-  <div class="stack"><h2>Pricing that follows your equipment</h2><p class="lede">Plans are based on how much equipment you track. Tell us your numbers and we will recommend the right fit.</p><div class="row"><a class="btn btn-primary" href="pricing.html">See pricing</a><a class="btn btn-line" href="contact.html?type=multisite">Multi-site enquiry</a></div></div>
-  <div class="card card-tint"><h3>Running several facilities?</h3><p style="color:var(--ink)">We plan rollouts with groups site by site. Tell us about your facilities and we will come back with a plan.</p></div>
-</div></section>
-<section class="section band-tint"><div class="wrap stack-lg" style="align-items:flex-start"><h2 style="max-width:40rem">See it with your own wards, wings and equipment.</h2><div class="row"><a class="btn btn-primary" href="contact.html?type=demo">Book a demo</a><a class="btn btn-line" href="demo.html">Try the demo first</a></div></div></section></main>
+<section class="section band-tint"><div class="wrap stack-lg" style="align-items:flex-start"><h2 style="max-width:40rem">See it with your own wards, wings and equipment.</h2><div class="row"><a class="btn btn-primary" href="contact.html?type=demo">Book a demo</a><a class="btn btn-line" href="demo.html">Try the interactive demo</a></div></div></section>
+</main>
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-grid">
@@ -124,11 +124,11 @@
         <a class="brand" href="index.html" aria-label="AssetTap home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="3.5" fill="#0F6B63"/><rect x="17" y="2" width="13" height="13" rx="3.5" fill="#2F78B7"/><rect x="2" y="17" width="13" height="13" rx="3.5" fill="#D99A00"/><rect x="17" y="17" width="13" height="13" rx="3.5" fill="#D2553B"/></svg>AssetTap</a>
         <p style="max-width:22rem;color:#B9CCC6">Equipment tracking for hospitals and aged-care facilities across Australia.</p>
       </div>
-      <div><h2>Product</h2><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="for-managers.html">For managers</a></li><li><a href="for-owners.html">For owners</a></li><li><a href="demo.html">Try the demo</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
-      <div><h2>Company</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html?type=demo">Book a demo</a></li><li><a href="contact.html?type=multisite">Multi-site enquiries</a></li></ul></div>
-      <div><h2>The app</h2><ul><li><a href="#" data-app="staff-signin" hidden>Staff sign in</a></li><li><a href="#" data-app="manager-signin" hidden>Manager sign in</a></li><li><a href="#" data-app="privacy" hidden>Privacy</a></li><li><a href="#" data-app="terms" hidden>Terms</a></li></ul></div>
+      <div><h2>Product</h2><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="demo.html">Try the demo</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="calculator.html">Cost calculator</a></li></ul></div>
+      <div><h2>Solutions</h2><ul><li><a href="solutions.html">Hospitals and aged care</a></li><li><a href="for-managers.html">For managers</a></li><li><a href="for-owners.html">For owners</a></li><li><a href="contact.html?type=multisite">Multi-site enquiries</a></li></ul></div>
+      <div><h2>Company</h2><ul><li><a href="about.html">About</a></li><li><a href="security.html">Security and privacy</a></li><li><a href="contact.html?type=demo">Book a demo</a></li><li><a href="privacy.html">Website privacy notice</a></li><li><a href="#" data-app="privacy" hidden>App privacy policy</a></li><li><a href="#" data-app="terms" hidden>Terms</a></li><li><a href="#" data-app="staff-signin" hidden>Staff sign in</a></li><li><a href="#" data-app="manager-signin" hidden>Manager sign in</a></li></ul></div>
     </div>
-    <div class="foot-base"><span>&copy; AssetTap. All rights reserved.</span><span>Made in Australia.</span></div>
+    <div class="foot-base"><span>&copy; AssetTap. All rights reserved.</span><span>Built for Australian hospitals and aged care.</span></div>
   </div>
 </footer>
 <script src="assets/config.js"></script>
