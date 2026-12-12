@@ -74,25 +74,76 @@
   }
   function fromRows(rows) { var r = parseRows(rows); return r.ok ? r.catalogue : null; }
 
+
+  // ---------- the AssetTap app's own public catalogue (GET /api/plans) -> catalogue, with the same strict validation.
+  // The app is the single source of truth (what is shown here is what checkout charges), so this is the preferred source.
+  var APP_KEYS = ['starter', 'professional', 'business'];
+  function parseAppCatalogue(d, opts) {
+    opts = opts || {};
+    var bad = { ok: false, reason: 'invalid' };
+    if (!d || typeof d !== 'object' || d.ok !== true || d.currency !== 'AUD') return bad;
+    if (d.tax !== 'exclusive' && d.tax !== 'inclusive') return bad;
+    if (!Array.isArray(d.plans)) return bad;
+    if (!d.plans.length) return { ok: false, reason: 'empty' };
+    if (d.plans.length > APP_KEYS.length) return bad;
+    var seen = {}, plans = [];
+    for (var i = 0; i < d.plans.length; i++) {
+      var r = d.plans[i];
+      if (!r || typeof r !== 'object' || APP_KEYS.indexOf(r.key) < 0 || seen[r.key]) return bad;
+      if (r.status !== 'published' || r.tax_treatment !== d.tax) return bad;
+      if (typeof r.name !== 'string' || !r.name.trim() || r.name.length > 60) return bad;
+      if (!isCents(r.monthly_cents) || !isCents(r.annual_cents) || r.monthly_cents < 1 || r.annual_cents < 1) return bad;
+      if (!isCents(r.setup_fee_cents)) return bad;
+      if (typeof r.display_order !== 'number' || !isFinite(r.display_order)) return bad;
+      var unlimited = r.assets_unlimited === true;
+      if (unlimited !== (r.active_assets_per_facility === null)) return bad;
+      if (!unlimited && !(typeof r.active_assets_per_facility === 'number' && Math.floor(r.active_assets_per_facility) === r.active_assets_per_facility && r.active_assets_per_facility >= 1)) return bad;
+      if (!Array.isArray(r.features) || r.features.length > 100) return bad;
+      var features = [];
+      for (var j = 0; j < r.features.length; j++) {
+        var f = r.features[j];
+        if (!f || typeof f.name !== 'string' || !f.name.trim() || f.name.length > 80) return bad;
+        if (f.release_status === 'enabled') features.push(f.name.trim());
+      }
+      seen[r.key] = 1;
+      plans.push({ key: r.key, name: r.name.trim(), status: 'approved', order: r.display_order, equipmentLimit: unlimited ? null : r.active_assets_per_facility,
+        monthlyCents: r.monthly_cents, annualCents: r.annual_cents, setupFeeCents: r.setup_fee_cents, perFacility: true, features: features,
+        billingAvailable: r.billing_available === true });
+    }
+    plans.sort(function (a, b) { return a.order - b.order; });   // keep the app's display order, never re-sort by name or price
+    var inc = d.tax === 'inclusive';
+    // Online purchase: only in live mode, or in test mode on a preview/staging build. Never from an unknown mode.
+    var modeOk = d.mode === 'live' || (d.mode === 'test' && opts.allowTest === true);
+    var base = typeof opts.subscribeUrl === 'string' && /^https:\/\/[A-Za-z0-9.-]+(:\d+)?\/[^\s"<>\\]*$/.test(opts.subscribeUrl) ? opts.subscribeUrl : '';
+    plans.forEach(function (p) { p.checkoutUrl = modeOk && base && p.billingAvailable ? base + '?plan=' + p.key + '&interval=monthly' : ''; });
+    return { ok: true, catalogue: {
+      published: true, currency: 'AUD', purchaseAvailable: modeOk && !!base && plans.some(function (p) { return p.billingAvailable; }),
+      gst: { treatment: inc ? 'inclusive' : 'exclusive', ratePercent: 10 },
+      gstNote: 'Prices are in Australian dollars, ' + (inc ? 'including' : 'excluding') + ' GST.',
+      perFacilityNote: 'Each plan is priced per facility.', mode: d.mode, version: d.catalogue_version, plans: plans } };
+  }
+
   // ---------- loading. Resolves, never rejects: { status: 'live'|'empty'|'invalid'|'timeout'|'error'|'unconfigured', catalogue? }
   function loadCatalogue(opts) {
     opts = opts || {};
     var c = opts.config || {}, f = opts.fetch, timeoutMs = opts.timeoutMs || 6000;
-    if (!c.catalogueUrl || !c.cataloguePublicKey) return Promise.resolve({ status: 'unconfigured' });
+    var viaApp = typeof c.plansPath === 'string' && /^\/[A-Za-z0-9\/_-]+$/.test(c.plansPath) && !/^\/\//.test(c.plansPath);
+    if (!viaApp && (!c.catalogueUrl || !c.cataloguePublicKey)) return Promise.resolve({ status: 'unconfigured' });
     var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null, timer;
     var timeout = new Promise(function (res) { timer = setTimeout(function () { if (ctl) ctl.abort(); res({ status: 'timeout' }); }, timeoutMs); });
-    var url = c.catalogueUrl.replace(/\/$/, '') + '/rest/v1/public_plan_catalogue?select=*&order=sort_order';
+    var url = viaApp ? c.plansPath : c.catalogueUrl.replace(/\/$/, '') + '/rest/v1/public_plan_catalogue?select=*&order=sort_order';
+    var parse = viaApp ? function (body) { return parseAppCatalogue(body, { subscribeUrl: c.subscribeUrl, allowTest: c.env === 'staging' }); } : parseRows;
     var request = Promise.resolve().then(function () {
-      return f(url, { cache: 'no-store', headers: { apikey: c.cataloguePublicKey, Authorization: 'Bearer ' + c.cataloguePublicKey }, signal: ctl ? ctl.signal : undefined });
+      return f(url, viaApp ? { cache: 'no-store', credentials: 'omit', headers: { Accept: 'application/json' }, signal: ctl ? ctl.signal : undefined } : { cache: 'no-store', headers: { apikey: c.cataloguePublicKey, Authorization: 'Bearer ' + c.cataloguePublicKey }, signal: ctl ? ctl.signal : undefined });
     }).then(function (r) { if (!r || !r.ok) return { status: 'error' }; return r.json().then(function (rows) {
-      var p = parseRows(rows);
+      var p = parse(rows);
       return p.ok ? { status: 'live', catalogue: p.catalogue } : { status: p.reason === 'empty' ? 'empty' : 'invalid', reason: p.reason };
     }); }).catch(function () { return { status: 'error' }; });
     return Promise.race([request, timeout]).then(function (v) { clearTimeout(timer); return v; });
   }
 
   var api = { money: money, withGst: withGst, approvedPlans: approvedPlans, recommend: recommend, isPublished: isPublished, canBuyOnline: canBuyOnline,
-    totalFor: totalFor, annualSaving: annualSaving, parseRows: parseRows, fromRows: fromRows, loadCatalogue: loadCatalogue };
+    totalFor: totalFor, annualSaving: annualSaving, parseRows: parseRows, parseAppCatalogue: parseAppCatalogue, fromRows: fromRows, loadCatalogue: loadCatalogue };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.AssetTapPricing = api;
   if (typeof document === 'undefined') return;
@@ -120,7 +171,7 @@
     var save = annualSaving(p);
     var setup = p.setupFeeCents != null ? '<div class="kv"><span>Setup fee</span><span>' + (p.setupFeeCents === 0 ? 'None' : esc(money(withGst(p.setupFeeCents, gst)[gst.treatment === 'inclusive' ? 'inc' : 'ex'], cur)) + (gst.treatment === 'inclusive' ? ' inc. GST' : ' ex. GST')) + '</span></div>' : '';
     var cta = canBuyOnline(cat, p)
-      ? '<a class="btn btn-primary" href="' + esc(p.checkoutUrl) + '">Subscribe to ' + esc(p.name) + '</a>'
+      ? '<a class="btn btn-primary" href="' + esc(p.checkoutUrl) + '">Subscribe to ' + esc(p.name) + '</a><p class="sub"><a href="' + esc(p.checkoutUrl.replace('interval=monthly', 'interval=annual')) + '">Or choose annual billing</a></p>'
       : '<a class="btn btn-primary" href="contact.html?type=demo&plan=' + encodeURIComponent(p.name) + '">Enquire about ' + esc(p.name) + '</a>';
     return '<article class="card plan"><h3>' + esc(p.name) + '</h3><p>' + esc(limit) + '</p>'
       + '<div><div class="sub">Monthly</div>' + amount(p.monthlyCents, gst, cur, 'per month' + per) + '</div>'

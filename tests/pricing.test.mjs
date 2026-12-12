@@ -95,3 +95,71 @@ await (async () => {
     for (const f of [async () => ({ ok: false }), async () => { throw new Error('x'); }, ok([])]) { const r = await P.loadCatalogue({ config: cfgOn, fetch: f }); assert.equal(r.catalogue, undefined); }
   });
 })();
+
+// ---- the AssetTap app's own catalogue (GET /api/plans). Shape copied from the staging response.
+const feat = (name, st = 'enabled') => ({ key: name.toLowerCase().replace(/\W+/g, '_'), name, release_status: st, category: 'x' });
+const appPlan = (key, name, order, m, a, limit, extra = {}) => ({ key, name, staff: 'unlimited', status: 'published', version: 1, annual_cents: a, display_order: order, monthly_cents: m,
+  tax_treatment: 'exclusive', setup_fee_cents: 0, assets_unlimited: limit === null, active_assets_per_facility: limit, billing_available: true, features: [feat('QR collection and return'), feat('Hidden roadmap thing', 'roadmap')], ...extra });
+const app = (over = {}) => ({ ok: true, currency: 'AUD', tax: 'exclusive', mode: 'test', catalogue_version: 1, trial_days: 0, grace_days: 7, trial_requires_card: false,
+  plans: [appPlan('starter', 'Essential', 1, 990, 9900, 10), appPlan('professional', 'Standard', 2, 1990, 19900, 30), appPlan('business', 'Plus', 3, 3990, 39900, null)], ...over });
+const opts = { subscribeUrl: 'https://app.example.test/signup', allowTest: true };
+
+t('app catalogue: three plans, display order kept, unlimited is null, roadmap features hidden', () => {
+  const r = P.parseAppCatalogue(app(), opts); assert.equal(r.ok, true);
+  assert.deepEqual(r.catalogue.plans.map(p => p.name), ['Essential', 'Standard', 'Plus']);
+  assert.equal(r.catalogue.plans[2].equipmentLimit, null);
+  assert.deepEqual(r.catalogue.plans[0].features, ['QR collection and return']);
+  assert.equal(P.recommend(r.catalogue, 31).name, 'Plus');
+});
+t('app catalogue: display order wins over price and name', () => {
+  const d = app(); d.plans[0].display_order = 3; d.plans[2].display_order = 1;
+  assert.deepEqual(P.parseAppCatalogue(d, opts).catalogue.plans.map(p => p.name), ['Plus', 'Standard', 'Essential']);
+});
+t('app catalogue: checkout link only in live mode, or test mode on a staging build, and only to https', () => {
+  const link = (d, o) => P.parseAppCatalogue(d, o).catalogue.plans[0].checkoutUrl;
+  assert.equal(link(app(), opts), 'https://app.example.test/signup?plan=starter&interval=monthly');
+  assert.equal(link(app(), { subscribeUrl: opts.subscribeUrl, allowTest: false }), '');          // production build never links test checkout
+  assert.equal(link(app({ mode: 'live' }), { subscribeUrl: opts.subscribeUrl }), 'https://app.example.test/signup?plan=starter&interval=monthly');
+  assert.equal(link(app({ mode: 'enquiry' }), opts), '');
+  assert.equal(link(app({ mode: 'surprise' }), opts), '');
+  assert.equal(link(app(), { subscribeUrl: 'http://app.example.test/signup', allowTest: true }), '');
+  assert.equal(link(app(), { subscribeUrl: 'javascript:alert(1)', allowTest: true }), '');
+  const d = app(); d.plans[0].billing_available = false; assert.equal(link(d, opts), '');         // the app says this plan cannot be bought yet
+});
+t('app catalogue: rejects anything that does not match the contract', () => {
+  const bad = (f) => { const d = app(); f(d); return P.parseAppCatalogue(d, opts).ok === false; };
+  assert.ok(bad(d => { d.plans[0].key = 'enterprise'; }));                   // private / unknown plan
+  assert.ok(bad(d => { d.plans[1].key = 'starter'; }));                      // duplicate
+  assert.ok(bad(d => { d.plans[0].status = 'draft'; }));
+  assert.ok(bad(d => { d.plans[0].tax_treatment = 'inclusive'; }));          // mixed GST
+  assert.ok(bad(d => { d.plans[0].monthly_cents = 9.9; }));
+  assert.ok(bad(d => { d.plans[0].monthly_cents = -1; }));
+  assert.ok(bad(d => { d.plans[0].monthly_cents = '990'; }));
+  assert.ok(bad(d => { d.plans[0].setup_fee_cents = null; }));
+  assert.ok(bad(d => { d.plans[0].assets_unlimited = true; }));              // flag and limit disagree
+  assert.ok(bad(d => { d.plans[2].active_assets_per_facility = 0; d.plans[2].assets_unlimited = false; }));
+  assert.ok(bad(d => { d.currency = 'USD'; }));
+  assert.ok(bad(d => { d.ok = false; }));
+  assert.ok(bad(d => { d.plans = [...d.plans, appPlan('starter', 'X', 4, 1, 1, 1)]; }));
+  assert.ok(bad(d => { d.plans[0].name = ''; }));
+  assert.ok(bad(d => { d.plans[0].features = 'all'; }));
+  assert.equal(P.parseAppCatalogue({ ...app(), plans: [] }, opts).reason, 'empty');
+  assert.equal(P.parseAppCatalogue(null, opts).ok, false);
+  assert.equal(P.parseAppCatalogue('<script>', opts).ok, false);
+});
+t('app catalogue: hostile text stays data (the renderer escapes it) and cannot become a link', () => {
+  const d = app(); d.plans[0].name = '<img src=x onerror=alert(1)>'; d.plans[0].features = [feat('"><script>alert(1)</script>')];
+  const r = P.parseAppCatalogue(d, opts); assert.equal(r.ok, true);
+  assert.equal(r.catalogue.plans[0].name, '<img src=x onerror=alert(1)>');   // stored as text; render() calls esc() on every field
+  assert.match(r.catalogue.plans[0].checkoutUrl, /^https:\/\/app\.example\.test\/signup\?plan=starter&interval=monthly$/);
+});
+t('loadCatalogue via the app path: same-origin, no key, no cookies; failures show no prices', async () => {
+  let seen; const ok = (b) => async (url, init) => { seen = { url, init }; return { ok: true, json: async () => b }; };
+  let r = await P.loadCatalogue({ config: { plansPath: '/api/plans', subscribeUrl: opts.subscribeUrl, env: 'staging' }, fetch: ok(app()) });
+  assert.equal(r.status, 'live'); assert.equal(seen.url, '/api/plans'); assert.equal(seen.init.credentials, 'omit'); assert.ok(!('apikey' in (seen.init.headers || {})));
+  r = await P.loadCatalogue({ config: { plansPath: '/api/plans', env: 'production' }, fetch: ok(app({ plans: [] })) }); assert.equal(r.status, 'empty');
+  r = await P.loadCatalogue({ config: { plansPath: '/api/plans' }, fetch: ok({ ok: true }) }); assert.equal(r.status, 'invalid');
+  r = await P.loadCatalogue({ config: { plansPath: '/api/plans' }, fetch: async () => ({ ok: false }) }); assert.equal(r.status, 'error');
+  r = await P.loadCatalogue({ config: { plansPath: '//evil.test/x' }, fetch: ok(app()) }); assert.equal(r.status, 'unconfigured');   // protocol-relative path refused
+  r = await P.loadCatalogue({ config: { plansPath: 'https://evil.test/x' }, fetch: ok(app()) }); assert.equal(r.status, 'unconfigured');
+});
