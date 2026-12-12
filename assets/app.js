@@ -69,4 +69,24 @@
   });
   render();
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(function () { S.tick++; render(); }, 3200);
+  // loss calculator
+  var A = document.getElementById('calc-assets');
+  if (A) {
+    var Pc = document.getElementById('calc-pct'), C = document.getElementById('calc-cost'), O = document.getElementById('calc-out'), L = document.getElementById('calc-lost');
+    var fmt = new Intl.NumberFormat(undefined, { maximumFractionDigits: 0 });
+    var calc = function () {
+      var a = Math.max(0, +A.value || 0), p = Math.min(100, Math.max(0, +Pc.value || 0)), c = Math.max(0, +C.value || 0);
+      var lost = a * p / 100;
+      L.textContent = fmt.format(Math.round(lost));
+      O.textContent = fmt.format(Math.round(lost * c));
+    };
+    [A, Pc, C].forEach(function (el) { el.addEventListener('input', calc); });
+    calc();
+  }
+  // condensed bar after the hero
+  var bar = document.getElementById('sbar');
+  if (bar) {
+    var tick = function () { bar.classList.toggle('on', window.scrollY > 700); };
+    window.addEventListener('scroll', tick, { passive: true }); tick();
+  }
 })();

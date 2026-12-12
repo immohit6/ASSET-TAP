@@ -26,3 +26,15 @@ button,input,textarea{font-family:inherit}
   .ring,.marq,.live{animation:none}
   .ring{opacity:.25;transform:scale(.8)}
 }
+
+/* sticky header on inner pages, condensed bar on home, mobile CTA */
+header{position:sticky;top:0;z-index:50;background:#070B16}
+#sbar{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(7,11,22,.94);backdrop-filter:blur(10px);color:#fff;transform:translateY(-100%);visibility:hidden;transition:transform .25s ease,visibility .25s}
+#sbar.on{transform:none;visibility:visible}
+.mcta{display:none}
+@media (max-width:760px){
+  .mcta{display:block;position:fixed;left:16px;right:16px;bottom:16px;z-index:70;background:#2447F5;color:#fff;text-align:center;font-weight:600;font-size:17px;padding:16px;border-radius:14px;box-shadow:0 12px 30px -8px rgba(36,71,245,.6)}
+  body{padding-bottom:88px}
+}
+@media (prefers-reduced-motion:reduce){#sbar{transition:none}}
+input[type=number]{-moz-appearance:textfield}
