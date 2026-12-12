@@ -1,0 +1,1 @@
+{ "name": "asset-tap-site", "private": true, "description": "Asset Tap public website (static)", "scripts": { "test": "node tests/pricing.test.mjs && python3 tests/check.py", "serve": "python3 -m http.server 8000" } }

@@ -36,3 +36,11 @@ python3 -m http.server 8000
 ## Editing
 
 Pages use inline styles for layout, so edit copy directly in each `.html` file. Shared base styles, motion and mobile rules are in `assets/styles.css`. The home page demo data (assets, tabs) is at the top of `assets/app.js`.
+
+## Wiring to the AssetTap app (12 Dec 2026)
+
+- **Sign in and sign up** are links into the app (`assets/links.js`, address in `assets/config.js`). This site never collects a password.
+- **Pricing** is read from the app's `GET /api/plans` through the rewrite in `vercel.json`, validated in `assets/pricing.js`. Plan names, prices, setup fees, limits and features come from the app, so they match checkout.
+- **Contact form** posts JSON to `/api/enquiry` (rewritten to the app, which stores it). The app needs `ENQUIRY_ALLOWED_ORIGINS` set to this site's exact https address.
+- **Before launch:** change `appUrl` and `env` in `assets/config.js`, and both rewrite destinations in `vercel.json`, from the staging app to the production app. Fill every `[PLACEHOLDER]` (run `python3 tests/check.py` to list them) and remove pages or claims that are not true for AssetTap (tags shop, app download, customer quotes, integrations, careers).
+- **Checks:** `npm test` runs the pricing tests and the security checks (no password fields, no inline scripts, strict content policy, no insecure links, rewrites present).
