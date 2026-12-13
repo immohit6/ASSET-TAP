@@ -59,13 +59,16 @@
   root.AssetTapPricing = api;
   if (typeof document === 'undefined') return;
 
-  var CARD = 'flex:1 1 300px;min-width:0;background:#fff;color:#0A1020;border:1px solid #D9DEE7;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:16px';
+  var CARD = 'flex:1 1 300px;min-width:0;max-width:460px;background:#fff;color:#0A1020;border:1px solid #D9DEE7;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:16px';
   var PRICE = "font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:44px;letter-spacing:-0.03em";
-  var BTN = 'margin-top:8px;text-align:center;font-weight:600;padding:14px;border-radius:12px;background:#0A1020;color:#fff';
+  var BTN = 'margin-top:auto;text-align:center;font-weight:600;padding:14px;border-radius:12px;background:#0A1020;color:#fff';
   var el = function (tag, style, text) { var n = document.createElement(tag); if (style) n.setAttribute('style', style); if (text != null) n.textContent = text; return n; };
 
   function render(box, msg, cat) {
     box.textContent = '';
+    // One, two or three plans may be shown (the owner can switch a plan off): the cards share the row, never stretch wider than 460px, sit in the middle,
+    // and keep their Choose buttons level along the bottom.
+    box.style.justifyContent = 'center';
     cat.plans.forEach(function (p) {
       var c = el('div', CARD); c.appendChild(el('div', 'font-weight:600;font-size:18px', p.name));
       var per = el('div', PRICE, money(p.monthly)); per.appendChild(el('span', 'font-size:16px;font-weight:500', ' / month')); c.appendChild(per);
