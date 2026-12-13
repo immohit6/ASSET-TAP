@@ -65,3 +65,24 @@ input[type=number]{-moz-appearance:textfield}
   body{padding-bottom:0}
   footer{padding-bottom:88px;background:#070B16}
 }
+
+/* hover and scroll polish. Hover effects only on devices that can hover; nothing moves for people who ask for reduced motion. */
+.lift,.pop{transition:transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .22s ease,opacity .55s ease,translate .55s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover) and (pointer:fine){
+  .lift:hover{transform:scale(1.035);box-shadow:0 22px 44px -18px rgba(7,11,22,.35);position:relative;z-index:2}
+  .pop:hover{transform:translateY(-2px) scale(1.05);box-shadow:0 14px 28px -10px rgba(36,71,245,.55)}
+  .pop:active{transform:scale(.98)}
+  header a:not(.pop){position:relative;transition:color .15s ease}
+  header a:not(.pop):hover{color:#fff}
+  header div[style*="gap:28px"] a:not(.pop)::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:#FFB800;transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
+  header div[style*="gap:28px"] a:not(.pop):hover::after{transform:scaleX(1)}
+  footer a{transition:color .15s ease}
+  footer a:hover{color:#fff!important;text-decoration:underline;text-underline-offset:4px}
+}
+.reveal{opacity:0;translate:0 18px}
+.reveal.in{opacity:1;translate:0 0}
+@media (prefers-reduced-motion:reduce){
+  .lift,.pop{transition:none}
+  .lift:hover,.pop:hover,.pop:active{transform:none}
+  .reveal{opacity:1;translate:none}
+}

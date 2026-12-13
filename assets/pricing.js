@@ -70,14 +70,14 @@
     // and keep their Choose buttons level along the bottom.
     box.style.justifyContent = 'center';
     cat.plans.forEach(function (p) {
-      var c = el('div', CARD); c.appendChild(el('div', 'font-weight:600;font-size:18px', p.name));
+      var c = el('div', CARD); c.setAttribute('class', 'lift'); c.appendChild(el('div', 'font-weight:600;font-size:18px', p.name));
       var per = el('div', PRICE, money(p.monthly)); per.appendChild(el('span', 'font-size:16px;font-weight:500', ' / month')); c.appendChild(per);
       c.appendChild(el('div', 'font-size:15px;opacity:0.8', 'or ' + money(p.annual) + ' / year'));
       c.appendChild(el('div', 'font-size:15px;opacity:0.8', p.setup > 0 ? money(p.setup) + ' one-off setup fee' : 'No setup fee'));
       var lim = el('div', 'line-height:1.7;font-size:16px;font-weight:600', p.limit === null ? 'Unlimited equipment per facility' : 'Up to ' + p.limit + ' items of equipment per facility');
       c.appendChild(lim); c.appendChild(el('div', 'line-height:1.7;font-size:16px;opacity:0.9', 'Unlimited staff'));
       if (p.features.length) { var ul = el('ul', 'margin:0;padding-left:20px;line-height:1.7;font-size:16px;opacity:0.9'); p.features.forEach(function (n) { ul.appendChild(el('li', '', n)); }); c.appendChild(ul); }
-      var a = el('a', BTN, p.href ? 'Choose ' + p.name : 'Ask about ' + p.name); a.setAttribute('href', p.href || 'contact.html'); c.appendChild(a);
+      var a = el('a', BTN, p.href ? 'Choose ' + p.name : 'Ask about ' + p.name); a.setAttribute('href', p.href || 'contact.html'); a.setAttribute('class', 'pop'); c.appendChild(a);
       box.appendChild(c);
     });
     msg.textContent = 'Prices are in Australian dollars, ' + (cat.tax === 'inclusive' ? 'including' : 'excluding') + ' GST, and are per facility.' + (cat.mode === 'test' ? ' Test mode: no real charges.' : '');

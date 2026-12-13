@@ -38,7 +38,7 @@
       </a>
       <div class="nav" style="display:flex;flex-wrap:wrap;align-items:center;gap:28px;font-size:15px;font-weight:500;color:#C9D1E3">
         <a href="product.html">Product</a><a href="solutions.html">Solutions</a><a href="tags.html">QR labels</a><a href="pricing.html">Pricing</a><a href="docs.html">Help</a><a href="about.html">About</a>
-        <a href="signup.html" data-app-path="/signup" style="background:#fff;color:#070B16;padding:12px 20px;border-radius:999px;font-weight:600">Get started</a>
+        <a href="signup.html" data-app-path="/signup" class="pop" style="background:#fff;color:#070B16;padding:12px 20px;border-radius:999px;font-weight:600">Get started</a>
       </div>
     </div>
 
@@ -51,8 +51,8 @@
         <h1 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(52px,7.2vw,100px);line-height:0.93;letter-spacing:-0.045em">Scan it.<br><span style="color:#FFB800">It's tracked.</span></h1>
         <p style="margin:0;font-size:21px;line-height:1.55;color:#B4BED4;max-width:520px">Know who has the keys, phones and radios on every shift. Staff scan a QR label, sign in with their Employee ID and PIN, and collect or return in seconds.</p>
         <div style="display:flex;flex-wrap:wrap;gap:12px">
-          <a href="signup.html" style="background:#2447F5;color:#fff;font-weight:600;font-size:17px;padding:17px 30px;border-radius:14px">Get started</a>
-          <a href="#map" style="background:transparent;border:1px solid rgba(255,255,255,0.3);color:#fff;font-weight:600;font-size:17px;padding:17px 30px;border-radius:14px">Try the live demo</a>
+          <a href="signup.html" class="pop" style="background:#2447F5;color:#fff;font-weight:600;font-size:17px;padding:17px 30px;border-radius:14px">Get started</a>
+          <a href="#map" class="pop" style="background:transparent;border:1px solid rgba(255,255,255,0.3);color:#fff;font-weight:600;font-size:17px;padding:17px 30px;border-radius:14px">Try the live demo</a>
         </div>
         <div style="font-size:14px;color:#8E9AB5">No app to install. Scan with the phone camera, or use a shared ward tablet.</div>
       </div>
@@ -160,11 +160,11 @@
       <div style="display:contents" data-list="tabs" data-as="t"><template><button data-act="pickTab" data-i="{{$index}}" style="{{t.style}}">{{t.label}}</button></template></div>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:20px">
-      <div style="flex:1 1 380px;min-width:0;background:#fff;border-radius:28px;padding:40px;display:flex;flex-direction:column;gap:16px">
+      <div class="lift" style="flex:1 1 380px;min-width:0;background:#fff;border-radius:28px;padding:40px;display:flex;flex-direction:column;gap:16px">
         <h3 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:38px;line-height:1.05;letter-spacing:-0.03em"><span data-b="uc.title"></span></h3>
         <p style="margin:0;color:#3C4659;line-height:1.6;font-size:18px"><span data-b="uc.body"></span></p>
       </div>
-      <div style="flex:1 1 320px;min-width:0;background:#0A1020;color:#fff;border-radius:28px;padding:40px;display:flex;flex-direction:column;gap:6px;justify-content:center">
+      <div class="lift" style="flex:1 1 320px;min-width:0;background:#0A1020;color:#fff;border-radius:28px;padding:40px;display:flex;flex-direction:column;gap:6px;justify-content:center">
         <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.08em;color:#FFB800;margin-bottom:10px">WHAT YOU GET</div>
         <div style="display:contents" data-list="uc.points" data-as="p"><template><div style="padding:14px 0;border-top:1px solid #26314F;font-size:17px;line-height:1.45">{{p.t}}</div></template></div>
       </div>
@@ -176,7 +176,7 @@
 <div id="features" style="max-width:1264px;width:100%;margin:0 auto;padding:104px 48px 56px;box-sizing:border-box;display:flex;flex-direction:column;gap:44px">
   <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:60px;line-height:0.98;letter-spacing:-0.04em;max-width:800px">Built for the people on the ward floor</h2>
   <div style="display:flex;flex-wrap:wrap;gap:20px">
-    <div style="flex:2 1 560px;min-width:0;background:#fff;border:1px solid #D9DEE7;border-radius:28px;padding:36px;display:flex;flex-wrap:wrap;gap:28px;align-items:center">
+    <div class="lift" style="flex:2 1 560px;min-width:0;background:#fff;border:1px solid #D9DEE7;border-radius:28px;padding:36px;display:flex;flex-wrap:wrap;gap:28px;align-items:center">
       <div style="flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:12px">
         <h3 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:32px;letter-spacing:-0.025em;line-height:1.1">Shifts that match your roster</h3>
         <p style="margin:0;color:#3C4659;line-height:1.6;font-size:17px">Set your own AM, PM and Night shifts. Items are due back at the end of the shift they were collected in, and overdue items show on the live board.</p>
@@ -187,19 +187,19 @@
         <div style="background:#F2F4F7;border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;gap:8px"><span>AT-0H04 repair</span><span style="color:#7A4A00">queued</span></div>
       </div>
     </div>
-    <div style="flex:1 1 320px;min-width:0;background:#FFB800;border-radius:28px;padding:36px;display:flex;flex-direction:column;gap:12px">
+    <div class="lift" style="flex:1 1 320px;min-width:0;background:#FFB800;border-radius:28px;padding:36px;display:flex;flex-direction:column;gap:12px">
       <h3 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:32px;letter-spacing:-0.025em;line-height:1.1">Recurring tasks and servicing</h3>
       <p style="margin:0;line-height:1.6;font-size:17px">Schedule recurring checks on the Standard and Plus plans, and track service, calibration and warranty dates on Plus.</p>
     </div>
-    <div style="flex:1 1 320px;min-width:0;background:#fff;border:1px solid #D9DEE7;border-radius:28px;padding:36px;display:flex;flex-direction:column;gap:12px">
+    <div class="lift" style="flex:1 1 320px;min-width:0;background:#fff;border:1px solid #D9DEE7;border-radius:28px;padding:36px;display:flex;flex-direction:column;gap:12px">
       <h3 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:32px;letter-spacing:-0.025em;line-height:1.1">Faults and quarantine</h3>
       <p style="margin:0;color:#3C4659;line-height:1.6;font-size:17px">Staff can report a fault. Managers can take equipment out of service until it is fixed (Standard and Plus plans).</p>
     </div>
-    <div style="flex:1 1 320px;min-width:0;background:#fff;border:1px solid #D9DEE7;border-radius:28px;padding:36px;display:flex;flex-direction:column;gap:12px">
+    <div class="lift" style="flex:1 1 320px;min-width:0;background:#fff;border:1px solid #D9DEE7;border-radius:28px;padding:36px;display:flex;flex-direction:column;gap:12px">
       <h3 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:32px;letter-spacing:-0.025em;line-height:1.1">Roles that make sense</h3>
       <p style="margin:0;color:#3C4659;line-height:1.6;font-size:17px">Staff need no account: they scan and sign in with their Employee ID and PIN. Managers have their own accounts and can be limited to the facilities they look after.</p>
     </div>
-    <div style="flex:1 1 320px;min-width:0;background:#2447F5;color:#fff;border-radius:28px;padding:36px;display:flex;flex-direction:column;gap:12px">
+    <div class="lift" style="flex:1 1 320px;min-width:0;background:#2447F5;color:#fff;border-radius:28px;padding:36px;display:flex;flex-direction:column;gap:12px">
       <h3 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:32px;letter-spacing:-0.025em;line-height:1.1">Export anything</h3>
       <p style="margin:0;color:#E4EAFF;line-height:1.6;font-size:17px">Download history and reports as CSV for finance, insurance or your own tools. Your data stays yours.</p>
     </div>
@@ -222,7 +222,7 @@
 </div>
 
 <!-- PRICING -->
-<div id="calc" style="background:#070B16;color:#fff"><div style="max-width:1264px;margin:0 auto;padding:96px 48px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:48px;align-items:center"><div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:24px"><div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;color:#FFB800">TRY YOUR OWN NUMBERS</div><h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(36px,4.6vw,60px);line-height:0.98;letter-spacing:-0.04em">What does lost gear cost you?</h2><p style="margin:0;font-size:18px;line-height:1.55;color:#B4BED4;max-width:480px">These start as example values. Change them to match your business. Nothing is stored or sent.</p><div style="display:flex;flex-direction:column;gap:18px;max-width:420px"><div style="display:flex;flex-direction:column;gap:8px"><label for="calc-assets" style="font-weight:600;font-size:15px">Assets you own</label><input id="calc-assets" type="number" inputmode="decimal" min="0" value="200" style="font-family:inherit;font-size:20px;font-weight:600;padding:14px 16px;border:1px solid #3A4668;border-radius:12px;background:#0F1730;color:#fff;box-sizing:border-box;width:100%"><span style="font-size:13px;color:#8E9AB5">Keys, phones, devices, equipment</span></div><div style="display:flex;flex-direction:column;gap:8px"><label for="calc-pct" style="font-weight:600;font-size:15px">Lost or misplaced each year (%)</label><input id="calc-pct" type="number" inputmode="decimal" min="0" value="5" style="font-family:inherit;font-size:20px;font-weight:600;padding:14px 16px;border:1px solid #3A4668;border-radius:12px;background:#0F1730;color:#fff;box-sizing:border-box;width:100%"><span style="font-size:13px;color:#8E9AB5">Your best guess</span></div><div style="display:flex;flex-direction:column;gap:8px"><label for="calc-cost" style="font-weight:600;font-size:15px">Average replacement cost</label><input id="calc-cost" type="number" inputmode="decimal" min="0" value="150" style="font-family:inherit;font-size:20px;font-weight:600;padding:14px 16px;border:1px solid #3A4668;border-radius:12px;background:#0F1730;color:#fff;box-sizing:border-box;width:100%"><span style="font-size:13px;color:#8E9AB5">In your own currency</span></div></div></div><div style="flex:1 1 360px;min-width:0;background:#141C33;border:1px solid #26314F;border-radius:28px;padding:40px;display:flex;flex-direction:column;gap:16px"><div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.08em;color:#9AA7C4">YOU MAY BE LOSING</div><div aria-live="polite" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(52px,7vw,88px);line-height:1;letter-spacing:-0.04em;color:#FFB800"><span id="calc-out">0</span></div><div style="font-size:17px;line-height:1.5;color:#E6EBF7">per year, from about <strong id="calc-lost" style="font-weight:600">0</strong> assets going missing.</div><div style="font-size:14px;line-height:1.5;color:#9AA7C4;border-top:1px solid #26314F;padding-top:16px">This is a simple estimate from your own inputs: assets x loss rate x replacement cost. It leaves out the time spent searching.</div><a href="signup.html" style="align-self:flex-start;background:#2447F5;color:#fff;font-weight:600;font-size:17px;padding:16px 28px;border-radius:14px;margin-top:8px">Stop the losses</a></div></div></div>
+<div id="calc" style="background:#070B16;color:#fff"><div style="max-width:1264px;margin:0 auto;padding:96px 48px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:48px;align-items:center"><div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:24px"><div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;color:#FFB800">TRY YOUR OWN NUMBERS</div><h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(36px,4.6vw,60px);line-height:0.98;letter-spacing:-0.04em">What does lost gear cost you?</h2><p style="margin:0;font-size:18px;line-height:1.55;color:#B4BED4;max-width:480px">These start as example values. Change them to match your business. Nothing is stored or sent.</p><div style="display:flex;flex-direction:column;gap:18px;max-width:420px"><div style="display:flex;flex-direction:column;gap:8px"><label for="calc-assets" style="font-weight:600;font-size:15px">Assets you own</label><input id="calc-assets" type="number" inputmode="decimal" min="0" value="200" style="font-family:inherit;font-size:20px;font-weight:600;padding:14px 16px;border:1px solid #3A4668;border-radius:12px;background:#0F1730;color:#fff;box-sizing:border-box;width:100%"><span style="font-size:13px;color:#8E9AB5">Keys, phones, devices, equipment</span></div><div style="display:flex;flex-direction:column;gap:8px"><label for="calc-pct" style="font-weight:600;font-size:15px">Lost or misplaced each year (%)</label><input id="calc-pct" type="number" inputmode="decimal" min="0" value="5" style="font-family:inherit;font-size:20px;font-weight:600;padding:14px 16px;border:1px solid #3A4668;border-radius:12px;background:#0F1730;color:#fff;box-sizing:border-box;width:100%"><span style="font-size:13px;color:#8E9AB5">Your best guess</span></div><div style="display:flex;flex-direction:column;gap:8px"><label for="calc-cost" style="font-weight:600;font-size:15px">Average replacement cost</label><input id="calc-cost" type="number" inputmode="decimal" min="0" value="150" style="font-family:inherit;font-size:20px;font-weight:600;padding:14px 16px;border:1px solid #3A4668;border-radius:12px;background:#0F1730;color:#fff;box-sizing:border-box;width:100%"><span style="font-size:13px;color:#8E9AB5">In your own currency</span></div></div></div><div class="lift" style="flex:1 1 360px;min-width:0;background:#141C33;border:1px solid #26314F;border-radius:28px;padding:40px;display:flex;flex-direction:column;gap:16px"><div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.08em;color:#9AA7C4">YOU MAY BE LOSING</div><div aria-live="polite" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(52px,7vw,88px);line-height:1;letter-spacing:-0.04em;color:#FFB800"><span id="calc-out">0</span></div><div style="font-size:17px;line-height:1.5;color:#E6EBF7">per year, from about <strong id="calc-lost" style="font-weight:600">0</strong> assets going missing.</div><div style="font-size:14px;line-height:1.5;color:#9AA7C4;border-top:1px solid #26314F;padding-top:16px">This is a simple estimate from your own inputs: assets x loss rate x replacement cost. It leaves out the time spent searching.</div><a href="signup.html" class="pop" style="align-self:flex-start;background:#2447F5;color:#fff;font-weight:600;font-size:17px;padding:16px 28px;border-radius:14px;margin-top:8px">Stop the losses</a></div></div></div>
 <div id="pricing" style="background:#E6EAF1">
   <div style="max-width:1264px;margin:0 auto;padding:96px 48px;box-sizing:border-box;display:flex;flex-direction:column;gap:44px">
     <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:60px;line-height:0.98;letter-spacing:-0.04em">Simple pricing, per facility</h2>
@@ -251,8 +251,8 @@
   <div style="position:relative;max-width:1264px;margin:0 auto;padding:128px 48px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;text-align:center;gap:32px">
     <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(44px,6.5vw,88px);line-height:0.95;letter-spacing:-0.045em;max-width:860px">Know where everything is. Starting today.</h2>
     <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px">
-      <a href="signup.html" data-app-path="/signup" style="background:#fff;color:#070B16;font-weight:600;font-size:17px;padding:17px 30px;border-radius:14px">Get started</a>
-      <a href="contact.html" style="background:#2447F5;color:#fff;font-weight:600;font-size:17px;padding:17px 30px;border-radius:14px">Talk to us</a>
+      <a href="signup.html" data-app-path="/signup" class="pop" style="background:#fff;color:#070B16;font-weight:600;font-size:17px;padding:17px 30px;border-radius:14px">Get started</a>
+      <a href="contact.html" class="pop" style="background:#2447F5;color:#fff;font-weight:600;font-size:17px;padding:17px 30px;border-radius:14px">Talk to us</a>
     </div>
   </div>
   <div style="position:relative;max-width:1264px;margin:0 auto;padding:0 48px 40px;box-sizing:border-box;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:14px;color:#8E9AB5"><span>© Asset Tap<span data-company-needs="legal_line" hidden> · <span data-company-field="legal_line"></span></span></span><span style="display:flex;flex-wrap:wrap;gap:24px"><a href="legal.html">Privacy and terms</a><a href="security.html">Security</a><a href="integrations.html">Integrations</a><a href="customers.html">Early access</a><a href="login.html">Log in</a><a href="dashboard.html">Dashboard</a><a href="contact.html">Contact</a></span></div>
@@ -264,6 +264,7 @@
 <script src="assets/config.js"></script>
 <script src="assets/links.js" defer></script>
 <script src="assets/company.js" defer></script>
+<script src="assets/reveal.js" defer></script>
 <script src="assets/pricing.js" defer></script>
 </body>
 </html>
